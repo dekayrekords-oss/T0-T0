@@ -1,3 +1,6 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Toto V14 Neck — Imperial Streamlined Edition</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -44,13 +47,13 @@ button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);
 <div class="wrap">
   <header>
     <h1>Toto V14 Neck · Imperial Streamlined</h1>
-    <p class="sub">10 support-free K-2SO Imperial armor prints (down from 24 in V11 / 19 in V13). Monolithic yaw-shoulder turret, one-piece head-roll pod, direct-drive MagSafe emitter disc, and continuous Imperial louver/panel detailing.</p>
+    <p class="sub">T0-T0 · 13 printed components, six joints and a direct-drive phone mount. Drag to orbit, scroll to zoom, or hide the chassis to inspect the gear train.</p>
   </header>
   <div class="bench">
     <div class="view" id="view"><div class="status" id="status">Loading V14 Imperial 3D model…</div>
       <div class="legend">
         <span><i style="background:#e8eaed"></i>Imperial Armor White (Base, Fork, MagSafe)</span>
-        <span><i style="background:#2d333b"></i>K-2SO Gunmetal (Turret, Links, Roll Pod)</span>
+        <span><i style="background:#2d333b"></i>Graphite (Carrier, Links, Roll Housing)</span>
         <span><i style="background:#141619"></i>Servos (6-axis)</span>
         <span><i style="background:#c9a227"></i>Bearings</span>
         <span><i style="background:#c3c8cd"></i>Axle &amp; Stubs</span>
@@ -72,16 +75,12 @@ button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);
     </div>
   </div>
   <div class="facts">
-    <div class="fact"><b>10 Prints Total</b><span>down from 24 (V11) &amp; 19 (V13); 100% support-free flat bed orientations</span></div>
-    <div class="fact"><b>Monolithic Turret</b><span>fuses yaw carrier + 40T helical gear + shoulder mount; eliminates 16 bolts/nuts</span></div>
-    <div class="fact"><b>Monolithic Roll Pod</b><span>fuses head hub + horn spacer + roll housing + retention tabs into 1 K-2SO pod</span></div>
-    <div class="fact"><b>Direct MagSafe Disc</b><span>eliminates bulky dovetail receiver block; pulls iPhone 11.5 mm closer to head axis</span></div>
-    <div class="fact"><b>Integrated Head Fork</b><span>fuses rear servo retention arch &amp; trims side ears (-9 mm narrower head)</span></div>
-    <div class="fact"><b>Self-Spacing Beam</b><span>integrates both 4 mm 608 bearing spacers directly onto the yaw hub beam</span></div>
-    <div class="fact"><b>Imperial K-2SO Style</b><span>0.8 mm recessed armor panels, cooling louver blocks, rivets &amp; snap cable clips</span></div>
-    <div class="fact"><b>0 Collisions</b><span>verified across all poses, roll 0°/90°, full -165°..+5° tilt sweep &amp; park</span></div>
+    <div class="fact"><b>13 prints</b><span>Current V14 mesh set. Use the separate print folder for fabrication.</span></div>
+    <div class="fact"><b>20T / 40T yaw pair</b><span>The pinion turns twice as far in the opposite direction.</span></div>
+    <div class="fact"><b>Phone mount</b><span>Head hub, roll housing and magnetic disc mount separately.</span></div>
+    <div class="fact"><b>Six actuators</b><span>Four ST3215 and two STS3250. The shoulder and elbow use simplified envelopes.</span></div>
   </div>
-  <p class="note">V14 Imperial Streamlined CAD package. Mass past the elbow drops to ~849 g (-70 g vs V13, -187 g vs V11), reducing peak static shoulder load to ~33% of STS3250 stall. Park pose [0, 0, 25, 5, 0, 90] tucks 17.1 mm below the top plate.</p>
+  <p class="note">CAD study only. The base and phone are reference geometry. Inspect physical clearances and support the parts independently during dry fitting.</p>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
@@ -92,7 +91,7 @@ const CHAIN={"fixed": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.
 const JOINTS=[{n:'Base yaw',min:-15,max:15},{n:'Shoulder',min:0,max:140},{n:'Elbow',min:-25,max:55},{n:'Wrist tilt',min:-125,max:5},{n:'Head yaw',min:-45,max:45},{n:'Phone roll',min:-90,max:90}];
 const POSES={Extended:[0,0,0,0,0,0],Low:[0,0,55,-55,0,0],High:[0,140,-20,-120,0,0],Park:[0,0,25,5,0,90],'Tucked high':[0,140,-15,-125,0,0],Landscape:[0,60,30,-50,0,90]};
 const COLORS={v11:['#e8eaed',1],v10:['#2d333b',1],pod:['#8a5a44',1],servo:['#141619',1],bearing:['#c9a227',1],screw:['#3a4048',1],nut:['#c3c8cd',1],tube:['#c3c8cd',1],steel:['#c3c8cd',1],shell:['#7c838c',1],phone:['#1d2a44',1],robot:['#9ab8c2',.18],brass:['#b8863b',1]};
-let q=[0,60,30,-50,0,0];
+let q=[0,140,-20,-120,0,0];
 const view=document.getElementById('view'),statusEl=document.getElementById('status');
 const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
 renderer.outputEncoding=THREE.sRGBEncoding;view.prepend(renderer.domElement);
@@ -102,14 +101,18 @@ const sun=new THREE.DirectionalLight(0xffffff,1.65);sun.position.set(300,600,400
 const fill=new THREE.DirectionalLight(0xbbccff,.65);fill.position.set(-400,200,-300);scene.add(fill);
 const cam=new THREE.PerspectiveCamera(30,1,1,5000);
 const controls=new THREE.OrbitControls(cam,renderer.domElement);controls.enableDamping=true;
-function homeView(){cam.position.set(520,70,780);controls.target.set(70,-95,0);controls.update();}homeView();
+function homeView(){cam.position.set(950,260,1450);controls.target.set(-35,-85,0);controls.update();}homeView();
 const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);
 renderer.setClearColor('#171b20');
 const M4=a=>new THREE.Matrix4().set(...a.flat());
 function Ry(deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return new THREE.Matrix4().set(c,0,s,0, 0,1,0,0, -s,0,c,0, 0,0,0,1);}
 const LINKS=CHAIN.links.map(l=>({...l,Cm:M4(l.C)}));
 function frames(q){const F={fixed:M4(CHAIN.fixed),world:new THREE.Matrix4()};
-  for(const l of LINKS){let M=l.Cm.clone();if(l.j!==null)M=Ry(l.s*q[l.j]).multiply(M);F[l.g]=F[l.p].clone().multiply(M);}return F;}
+  for(const l of LINKS){let M=l.Cm.clone();if(l.j!==null)M=Ry(l.s*q[l.j]).multiply(M);F[l.g]=F[l.p].clone().multiply(M);}
+  // The pinion axis is parallel to local Y through X = -45 mm.
+  F.pinion=F.yaw_fixed.clone().multiply(new THREE.Matrix4().makeTranslation(-45,0,0))
+    .multiply(Ry(2*q[0])).multiply(new THREE.Matrix4().makeTranslation(45,0,0));
+  return F;}
 const meshes=[];
 function place(){const F=frames(q);for(const m of meshes){if(F[m.userData.grp]){m.matrix.copy(F[m.userData.grp]);m.matrixWorldNeedsUpdate=true;}}}
 function parseB64Glb(t){

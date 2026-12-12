@@ -1,0 +1,33 @@
+Module,Quantity,Item,Fit requirement
+Donor,1,Roomba 531 envelope or measured equivalent,Existing mobile base with its own charging system
+Donor,1 set,Top platform and lower shelf with posts and side panels,Reference geometry only - measure holes and plate thickness
+Neck,1 set,V14_BOM.csv,Includes all 13 prints and their associated hardware
+Neck,6,Matching horn and center screw kits,Check which are supplied with servos
+Neck,1,Puck and cable or inert dimensional substitute,Check retention and exit against the disc
+Neck,1,Inert phone gauge and independent tether,Measure the actual case separately
+Neck,1 set,Bus leads and strain relief,Measure routing on the assembled sample
+Tray,1 each,F3 and HW-903B and HW319 boards or gauges,Confirm exact hole patterns first
+Tray,4,M3 platform bolts with mating hardware,20 mm starting length on 6.35 mm platform
+Tray,4,M3 F3 fixings,16 mm trial length
+Tray,3,M2 HW-903B fixings with insulating washers,Measure length and keep washer OD at most 4 mm
+Tray,4,M3 HW319 fixings with insulating washers,20 mm trial length
+Orin case,1,Jetson Orin Nano Super developer kit or gauge,Requires an existing wedge and matching fan clearance
+Orin case,4,M3 x 8 countersunk screws,90 degree head up to 6 mm
+Orin case,8,M3 x 10 pan head screws,Four retainer and four panel
+Orin case,12,M3 hex nuts,5.5 mm flats and 2.4 mm thick
+Orin case,4,M2.5 x 35 socket cap screws,Head OD at most 4.5 mm
+Orin case,4,M2.5 hex nuts,5 mm flats and 2 mm thick
+Orin case,4,Insulating washers,Use printed 06 or suitable equivalents once only
+Sensor,1 set,XIAO ESP32-S3 Sense with connected short ribbon camera,Check 25 mm stack
+Sensor,1,Lidar controller or gauge,40 x 20 mm envelope
+Sensor,2,M2.5 x 8 screws,Camera clamp
+Sensor,4,M2.5 x 6 screws,Retainer and shelf
+Sensor,4,0.5 mm camera pads,Keep lens and ribbon free
+Sensor,4,0.3 mm insulating PCB pads,Keep components clear
+Sensor,2,2.5 mm cable ties,Check arm window
+Sensor,1 piece,Insulating double sided tape,1 mm nominal
+Dock,1 set,See V15 BOM directory,PARTS plus FASTENERS plus RETAINED - wall schedule details the same 52 joints
+Dock,1 set,Unpowered plug and socket gauges,Actual connector and cable design provisional
+Electronics,1,ESP32-S3 watchdog development board if built,Separate from the sensor insert unless integration is verified
+Electrical,TBD,Servo supply and bus interface and cable set,Exact ratings and routing require physical verification
+Electrical,TBD,Protection and isolation and power conversion,No validated powered build specification

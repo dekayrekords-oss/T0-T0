@@ -1,5 +1,6 @@
 Category,Quantity,Part or kit,Assembly,Estimated print weight (g),Source or model
-Actuator,6,ST3215 serial bus servo,J1 through J6,,"V14 assembly guide, confirm mount and horn fit"
+Actuator,4,ST3215 serial bus servo,J1 J4 J5 J6,,v14_imperial_neck_controller.py
+Actuator,2,STS3250 serial bus servo,J2 J3,,v14_imperial_neck_controller.py
 Print,1,V14_base_frame,yaw_fixed,160.8,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_base_frame_print.stl
 Hardware,4,M4x20 SHCS + M4 nut + washer (platform mount),V14_base_frame,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
 Hardware,4,M4x20 SHCS + washer (hub beam),V14_base_frame,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json

@@ -1,0 +1,12 @@
+assembly,joint,fastener,qty,nominal_length_mm,washer_or_nut,source_or_gate,notes
+probe,P1 guide flange to plate,M3 bolt+nut,6,22,M3 washer+nut,CAD nominal plate 6.4 mm,measure plate and underside access
+socket,S1/S2/S3 direct wall mount,M3 bolt+nut,4,30,M3 washer+nut,existing socket mount,connector remains provisional
+hatch,D3 rear retainer to D2 journal,M2 through-bolt+nut,3,12,M2 washer+nut,three positions radius 9 mm at 0/120/240 deg; front nuts X8..9.6,retainer rotates with door
+hatch,stock FS90 horn through D3 retainer to D2 slots,M2 screw,2,14,M2 washer+nut,fit-first horn projection,horn face contacts D3 at X=-1; stock centre screw included with servo; received-horn fit gate
+motor,D5 cradle to plate,M3 screw+nut,2,16,M3 washer+nut,modeled two plate bores,check drive and cable clearance
+cover,D7 cover to frame,M2 through-bolt+nut,4,40,M2 washer+nut,back-access stack X=-24..11.3,cover parked blade front X 9.3..11.3
+drive,P2 barrel to L1 carriage lug (same bolt as FASTENERS),M2 screw+nut,1,14,M2 washer+nut,one lug bore at z=-34,check sliding clearance
+drive,P10/P11 limit mounts to top plate,M3 screw+nut,4,16,M3 washer+nut,top-plate mounting,not guide mounting
+hatch,D1 curved frame to shell,M3 screw+nut,4,20,M3 washer+nut,fit shell and frame,measure shell opening before drilling
+drive,D2F switches to P10/P11,M2 screw+nut,4,18,M2 washer+nut,housing 5.8 mm plus platform 6 mm,two screws per switch; do not overtighten housing
+wall,V6 moved wall/crown/arch joints,"M3x25 (50), M3x30 (2)",52,25 / 30; see wall joint table,52 M3 nuts + 104 washers,52 V6 wall joints after omitting 4 cover joints,whole wall moved Y+164.2 mm; trial lengths

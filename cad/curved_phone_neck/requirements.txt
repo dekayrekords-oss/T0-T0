@@ -3,3 +3,4 @@ numpy==2.4.6
 trimesh==5.1.1
 matplotlib==3.11.2
 shapely==2.2.0
+manifold3d==3.5.5

@@ -17,19 +17,19 @@ The D-shaped guide carries probe alignment and anti-rotation. The screw should s
 
 The V15 full travel check also exposed interference between the old servo-mount corner and the decorative probe head. V15 D5/D6 remove that corner and use the upper-inner plus two outer M2 screws (three total), in revised positions. The screw heads are recessed at the front and nuts accessible at the rear. The two plate holes move to Y=0 in the local drawing so their M3 hardware clears the M2 clamp screws. They include an 11.3 mm-radius clearance envelope around the 10.5 mm-radius head.
 
-## Package
+## Mechanical fit kit
 
-- `generated/print_stl/`: 17 bed-positioned prototype prints (four new drive parts, two revised servo parts, retained mechanism pieces, two fit coupons).
-- `generated/step/`: editable part STEP files and stowed/extended assembly STEP files.
-- `generated/world_stl/`: assembly-position meshes for rendering; **do not print purchased-hardware meshes**.
-- `research/8E11S0244AC3-150RS_Dimension.svg`: saved manufacturer dimensions.
-- `BOM/ORDER_PARTS.md`, `BOM/PARTS.csv`, `BOM/FASTENERS.csv`: parts and assembly hardware.
-- `generated/validation.json`: scoped geometry results and source hashes.
-- `renders/`: actual CAD images; wall/port cutaway is for visibility only.
+![Beltless extension and door](../../previews/dock.png)
 
-Regeneration runs inside the Toto checkout with the V11/V14 dependencies recorded in `SOURCE_DEPENDENCIES.json`; editing the supplied STEP files does not require those Python dependencies.
+Use the [17 drive and hatch prints](generated/print_stl/), [45 carried-over files](retained/print_stl/) and matching [STEP components](retained/step/). The [print queue](../../PRINT_INDEX.csv) separates gauges and installed parts. The [assembled drive](generated/step/) includes stowed and extended references.
 
-The complete unchanged V14 wall and dock prints remain in `../r2_scomp_dock_v14_close_v6_wall/` and `../../output/Toto_Motorized_Scomp_Dock_V14_Close_V6_Wall.zip`. The conversion ZIP does not repeat the entire wall kit. Its STEP assemblies contain the local mating wall tile and socket for reference.
+1. Match the [parts](BOM/PARTS.csv), [new fasteners](BOM/FASTENERS.csv) and [carried-over hardware](BOM/RETAINED.csv). The new sheet's carriage bolt and retained set refer to the detailed rows in the latter. Do not duplicate them.
+2. Test the C1/C2 guide and barrel, C4/C5 hatch journal and C6/C7 nut and motor gauges. Check the T1 template against an inert mock panel. The retired belt drive, idler, bearing gauge C3 and original servo clamp do not belong to this build.
+3. Lay out all 37 WALL parts with the revised WALL_RETURN_2. Match each pair, axis and center in the [52-joint schedule](BOM/WALL_JOINTS.csv). Trial hardware is 50 M3 × 25, two M3 × 30, 52 nuts and 104 washers. Leave loose until the wall, arch, feet and crown align. Do not add the retired rear hatch cover.
+4. Place S1 and S3 on opposite faces of the 12 mm wall with S2 captured inside. Trial the four separate M3 × 30 socket fixings. Verify the S3 flange clears the crown strap. Measure the stock base, actual port center and cable exit before altering any donor part.
+5. Fit D1 to the mock shell, locate D2 in the journal and retain with D3. Check the supplied horn against the D2 slots and center screw access. Follow the revised D5/D6 clamp sequence below. Hand-check the full blade path before fitting D7. Keep the plug and socket inert.
+
+The exported kit supports assembly from supplied parts. Full generator reruns require earlier workshop sources. Electrical integration, charging and powered motion remain unqualified.
 
 ## Build and assembly
 

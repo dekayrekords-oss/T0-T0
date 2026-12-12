@@ -1,14 +1,23 @@
-# T0-T0
+# T0-T0 • Mobile companion robot
 
-A mobile companion robot with a six-axis phone neck, an expressive face and a charging dock. This repository brings the robot software, watchdog firmware and mechanical designs together for development.
+A six-axis phone neck on a mobile base, with voice, facial expressions, a watchdog and a retractable dock. The images below are CAD renders. Click either one to rotate the model on GitHub.
 
-## Explore the hardware
+| [Full robot in 3D](previews/T0-T0.stl) | [V14 neck in 3D](previews/V14-neck.stl) |
+| :---: | :---: |
+| [![Mobile robot with raised phone mount](previews/robot.png)](previews/T0-T0.stl) | [![Curved arm and disc attachment](previews/neck.png)](previews/V14-neck.stl) |
 
-1. [Open the V14 model](cad/curved_phone_neck/v14_imperial_streamlined/viewer/viewer14.glb) in a glTF viewer or serve the [interactive viewer directory](cad/curved_phone_neck/v14_imperial_streamlined/viewer/) over local HTTP. The web viewer loads Three.js from a CDN.
-2. Read the [parts and revision guide](BOM.md) before using the [V14 BOM](V14_BOM.csv). **Use the 13-part export.** Earlier ten-part notes specify different bearings.
-3. Browse [V14 print files](cad/curved_phone_neck/v14_imperial_streamlined/print/), the [V15 dock STEP files](cad/r2_scomp_dock_v15_leadscrew/generated/step/), [dock STLs](cad/r2_scomp_dock_v15_leadscrew/generated/print_stl/) and [V6 shell](cad/shell_revision_v6/generated/). The [model index](MODEL_INDEX.csv) lists paths, sizes and SHA-256 checksums for all 174 model files, including positioning copies and fit gauges.
+**[Build guide](BUILD.md) · [Parts lists](BOM.md) · [Print queue](PRINT_INDEX.csv) · [Download the interactive viewer](https://raw.githubusercontent.com/dekayrekords-oss/T0-T0/main/previews/T0-T0.html)**
 
-For CAD changes, start with the [V14 generator](cad/curved_phone_neck/v14_imperial_streamlined/source/build_v14.py) and [geometry checks](cad/curved_phone_neck/v14_imperial_streamlined/source/check_v14.py). Use an isolated Python environment with the [CAD dependencies](cad/curved_phone_neck/requirements.txt) plus `manifold3d`. Regenerate in a disposable checkout because scripts can replace outputs.
+Save the HTML file and open it locally. Use **High** or **Park**, drag to orbit and switch off **Show robot body** to inspect the joints. The viewer runs offline. The reduced STL previews are for inspection only.
+
+## Choose a build
+
+| [V14 yaw drive](cad/curved_phone_neck/v14_imperial_streamlined/print/) | [V15 lead-screw dock](cad/r2_scomp_dock_v15_leadscrew/README.md) |
+| --- | --- |
+| ![20-tooth pinion and separate driven gear](previews/drive.png) | ![Beltless charging probe and hatch in section](previews/dock.png) |
+| [13 prints](cad/curved_phone_neck/v14_imperial_streamlined/print/) · [Neck BOM](V14_BOM.csv) · [Gear check](YAW_CHECK.csv) | [STEP files](cad/r2_scomp_dock_v15_leadscrew/generated/step/) · [Wall and socket](cad/r2_scomp_dock_v15_leadscrew/retained/) · [Hardware](cad/r2_scomp_dock_v15_leadscrew/BOM/) |
+
+Start with the **unpowered bench fit**. Use the [module list](MODULES.csv) for the donor base, electronics tray, Orin enclosure and camera insert. The [CAD inventory](MODEL_INDEX.csv) includes earlier generator inputs and assembly references. Use only the print queue for slicing.
 
 ## Explore the software
 

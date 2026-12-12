@@ -37,13 +37,14 @@ def build_glb():
             pass
         acc.setdefault((grp, tag), []).append(m)
 
-    # 1. Load all 10 V14 Imperial Streamlined parts in their local frames
+    # 1. Load all 13 V14 Imperial Streamlined parts in their local frames
     manifest = json.load(open(os.path.join(V14_DIR, 'source', 'parts_v14.json')))['parts']
-    DARK_ARM_PARTS = {'V14_shoulder_link', 'V14_second_arm', 'V14_yaw_shoulder_turret', 'V14_head_roll_pod'}
+    DARK_ARM_PARTS = {'V14_shoulder_link', 'V14_second_arm', 'V14_yaw_carrier', 'V14_roll_housing'}
     for p in manifest:
         m = trimesh.load(os.path.join(LOC_OUT, f"{p['name']}_local.stl"))
         tag = 'v10' if p['name'] in DARK_ARM_PARTS else 'v11'
-        add(p['group'], tag, m)
+        group = 'pinion' if p['name'] == 'V14_yaw_pinion_20T' else p['group']
+        add(group, tag, m)
 
     # 2. Load robot body, servos, MagSafe puck, and iPhone 17 from interactive_viewer/display-data.json
     d = json.load(open(os.path.join(CAD_ROOT, 'interactive_viewer', 'display-data.json')))
@@ -67,7 +68,6 @@ def build_glb():
     add('yaw_fixed', 'servo', servo_raw.copy().apply_translation([-45.0, 38.5, 0.0]))
     # ID 2: Shoulder STS3250 in shoulder_fixed
     s2 = trimesh.creation.box(extents=[45.2, 35.7, 24.7])
-    s2.apply_Transform = None
     s2.apply_translation([-12.5, -7.5, 0.0])
     add('shoulder_fixed', 'servo', s2)
     # ID 3: Elbow STS3250 in elbow
