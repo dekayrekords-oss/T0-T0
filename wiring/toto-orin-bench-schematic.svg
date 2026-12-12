@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="2070" viewBox="0 0 2400 2070">
+  <title>Toto Orin Nano Super bench wiring schematic</title>
+  <desc>Drawn connector-level wiring for the Orin, F3 USB IMU, LD19, Kinect, Roomba and two planned USB ToF boards. Optional INA3221 and GPS wiring is shown separately. Unverified battery, arm and safety harness connections are not approved by this drawing.</desc>
+  <defs>
+    <style>
+      text{font-family:Arial,Helvetica,sans-serif;fill:#152639;font-size:25px}
+      .title{font-size:44px;font-weight:700}.heading{font-size:30px;font-weight:700}
+      .small{font-size:22px}.tiny{font-size:20px}.muted{fill:#52677b}
+      .box{fill:#f6f9fc;stroke:#263b50;stroke-width:3}
+      .pending{fill:#fffaf0;stroke:#a76708;stroke-width:3;stroke-dasharray:12 8}
+      .usb{fill:none;stroke:#2578b8;stroke-width:6;stroke-linejoin:round}
+      .future{stroke-dasharray:14 9}
+      .pos{fill:none;stroke:#c94343;stroke-width:5}
+      .gnd{fill:none;stroke:#25313c;stroke-width:5}
+      .sda{fill:none;stroke:#7859a6;stroke-width:5}.scl{fill:none;stroke:#a76708;stroke-width:5}
+      .port{fill:white;stroke:#263b50;stroke-width:3}
+      .warn{fill:#a76708;font-weight:700}.rule{stroke:#cdd8e2;stroke-width:2}
+    </style>
+  </defs>
+  <rect width="2400" height="2070" fill="white"/>
+  <text x="60" y="62" class="title">TOTO / ORIN BENCH WIRING SCHEMATIC</text>
+  <text x="60" y="100" class="small muted">Connector-level draft • OEM power supplies • dashed = planned / conditional • no hardware changes performed</text>
+
+  <!-- OEM supplies. Paired traces represent intact DC cords, not exposed-wire instructions. -->
+  <rect x="60" y="130" width="420" height="125" class="box"/>
+  <text x="85" y="171" class="heading">ORIN ORIGINAL PSU</text>
+  <text x="85" y="210">19 V DC • intact barrel cord</text>
+  <text x="85" y="242" class="small">Use the supplied adapter</text>
+  <path d="M200 255V300" class="pos"/><path d="M245 255V300" class="gnd"/>
+
+  <rect x="60" y="300" width="420" height="530" class="box"/>
+  <text x="85" y="343" class="heading">JETSON ORIN</text>
+  <text x="85" y="381" class="heading">NANO SUPER 8 GB</text>
+  <text x="85" y="415" class="small">DC jack: supplied 19 V</text>
+  <rect x="85" y="445" width="320" height="90" class="box"/>
+  <text x="105" y="481">512 GB NVMe</text>
+  <text x="105" y="516" class="small">Installed in M.2 slot</text>
+  <text x="85" y="570" class="small">Wi-Fi / LAN → phone + Meow</text>
+  <text x="85" y="806" class="small">USB-C → Mac for setup only</text>
+
+  <!-- Independent port connectors; port numbers are an allocation, not silkscreen. -->
+  <circle cx="480" cy="350" r="8" class="port"/>
+  <text x="505" y="335" class="small">USB-A1</text>
+  <path d="M488 350H780" class="usb"/>
+  <text x="560" y="382" class="small">Upstream cable</text>
+
+  <circle cx="480" cy="600" r="8" class="port"/>
+  <text x="320" y="588" class="small">USB-A2</text>
+  <path d="M488 600H670V895H780" class="usb"/>
+  <circle cx="480" cy="720" r="8" class="port"/>
+  <text x="320" y="708" class="small">USB-A3</text>
+  <path d="M488 720H610V1040H780" class="usb"/>
+  <circle cx="480" cy="775" r="8" class="port"/>
+  <text x="315" y="763" class="small">USB-A4</text>
+  <text x="505" y="801" class="tiny muted">Optional GPS</text>
+
+  <rect x="780" y="130" width="320" height="110" class="box"/>
+  <text x="800" y="171" class="heading">HUB'S OWN PSU</text>
+  <text x="800" y="208" class="small">Match hub input rating</text>
+  <path d="M910 240V260" class="pos"/><path d="M955 240V260" class="gnd"/>
+  <rect x="780" y="260" width="320" height="495" class="box"/>
+  <text x="800" y="301" class="heading" style="font-size:26px">POWERED USB HUB</text>
+  <text x="800" y="382" class="small">Four downstream ports</text>
+  <text x="800" y="423" class="small">5 V supplied via USB</text>
+  <text x="800" y="465" class="small">Upstream backfeed</text>
+  <text x="800" y="498" class="small">must be blocked</text>
+  <text x="800" y="548" class="small">No extra 5 V wires</text>
+  <text x="800" y="581" class="small">to USB-powered boards</text>
+  <circle cx="780" cy="350" r="8" class="port"/>
+
+  <path d="M1100 325H1510" class="usb"/>
+  <circle cx="1100" cy="325" r="8" class="port"/><circle cx="1510" cy="325" r="8" class="port"/>
+  <text x="1150" y="310" class="small">USB: power + MSP data</text>
+  <rect x="1510" y="245" width="830" height="120" class="box"/>
+  <text x="1540" y="285" class="heading">SPRACING F3 — USB IMU</text>
+  <text x="1540" y="322">USB cable only; internal USB-serial bridge</text>
+  <text x="1540" y="352" class="small">No external 5 V, VBAT, motor, receiver or UART wires. BOOT open.</text>
+
+  <path d="M1100 445H1510" class="usb"/>
+  <circle cx="1100" cy="445" r="8" class="port"/><circle cx="1510" cy="445" r="8" class="port"/>
+  <text x="1150" y="430" class="small">USB: existing assembly</text>
+  <rect x="1510" y="390" width="830" height="130" class="box"/>
+  <text x="1540" y="431" class="heading">LD19 + EXISTING USB-UART ADAPTER</text>
+  <text x="1540" y="470">Retain the verified sensor cable and adapter power wiring.</text>
+  <text x="1540" y="503" class="small">No guessed connector order or extra parallel power source.</text>
+
+  <path d="M1100 595H1510" class="usb future"/>
+  <circle cx="1100" cy="595" r="8" class="port"/><circle cx="1510" cy="595" r="8" class="port"/>
+  <text x="1150" y="580" class="small">USB-A → USB-C cable</text>
+  <rect x="1510" y="545" width="830" height="115" class="pending"/>
+  <text x="1540" y="585" class="heading">FRONT-LEFT SEN0628 ToF — PLANNED</text>
+  <text x="1540" y="625">USB supplies power and 8×8 distance data.</text>
+
+  <path d="M1100 725H1510" class="usb future"/>
+  <circle cx="1100" cy="725" r="8" class="port"/><circle cx="1510" cy="725" r="8" class="port"/>
+  <text x="1150" y="710" class="small">USB-A → USB-C cable</text>
+  <rect x="1510" y="680" width="830" height="115" class="pending"/>
+  <text x="1540" y="720" class="heading">FRONT-RIGHT SEN0628 ToF — PLANNED</text>
+  <text x="1540" y="760">USB supplies power and 8×8 distance data.</text>
+
+  <rect x="780" y="825" width="600" height="135" class="box"/>
+  <circle cx="780" cy="895" r="8" class="port"/>
+  <text x="810" y="866" class="heading" style="font-size:26px">KINECT v1 + POWERED USB ADAPTER</text>
+  <text x="810" y="902">Original sensor and proprietary cable</text>
+  <text x="810" y="936" class="small">Camera / depth / audio / tilt use the same USB link.</text>
+  <rect x="1670" y="825" width="670" height="135" class="box"/>
+  <text x="1700" y="866" class="heading">ORIGINAL KINECT POWER SUPPLY</text>
+  <text x="1700" y="904">Matching adapter / intact original DC connector</text>
+  <text x="1700" y="939" class="small">Keep separate from the hub's power input.</text>
+  <path d="M1380 880H1670" class="pos"/><path d="M1380 920H1670" class="gnd"/>
+  <text x="1425" y="867" class="tiny">OEM DC cord</text>
+
+  <rect x="780" y="995" width="600" height="130" class="box"/>
+  <circle cx="780" cy="1040" r="8" class="port"/>
+  <text x="810" y="1036" class="heading">ROOMBA 531 + USB/OI INTERFACE</text>
+  <text x="810" y="1074">Original internal battery and electronics</text>
+  <text x="810" y="1108" class="small">USB is the control interface, not base power.</text>
+  <rect x="1670" y="995" width="670" height="130" class="box"/>
+  <text x="1700" y="1036" class="heading">ROOMBA DOCK + ITS ORIGINAL PSU</text>
+  <text x="1700" y="1074">Charges only the Roomba battery</text>
+  <text x="1700" y="1108" class="small">Do not alter its internal charge circuit.</text>
+  <path d="M1380 1050H1670" fill="none" stroke="#52677b" stroke-width="4" stroke-dasharray="5 6"/>
+  <text x="1405" y="1032" class="tiny">Stock docking interface</text>
+  <text x="60" y="1167" class="small muted">Blue lines are complete USB cables: power, data and signal ground are inside the cable. Port numbers above are suggested assignments.</text>
+  <path d="M60 1200H2340" class="rule"/>
+
+  <!-- Optional pin-by-pin details are explicitly conditional, not energize-ready. -->
+  <text x="60" y="1250" class="heading">OPTIONAL INA3221 — VERIFY YOUR EXACT BREAKOUT BEFORE CONNECTING</text>
+  <text x="60" y="1290" class="small muted">Applies to the standard NVIDIA carrier header. Use 3.3 V logic; no 5 V pull-ups. Measuring inputs are separate from logic VCC.</text>
+
+  <rect x="60" y="1340" width="390" height="320" class="pending"/>
+  <text x="85" y="1380" class="heading">ORIN J12 HEADER</text>
+  <text x="85" y="1418">Physical pin 1: 3.3 V</text>
+  <text x="85" y="1478">Physical pin 3: SDA</text>
+  <text x="85" y="1538">Physical pin 5: SCL</text>
+  <text x="85" y="1598">Physical pin 6: GND</text>
+  <text x="85" y="1641" class="small muted">Pin numbers, not GPIO names</text>
+  <path d="M450 1410H650" class="pos"/>
+  <path d="M450 1470H650" class="sda"/>
+  <path d="M450 1530H650" class="scl"/>
+  <path d="M450 1590H650" class="gnd"/>
+  <rect x="650" y="1340" width="430" height="320" class="pending"/>
+  <text x="675" y="1380" class="heading">INA3221 BREAKOUT</text>
+  <text x="675" y="1418">VCC / VS: logic supply</text>
+  <text x="675" y="1478">SDA</text>
+  <text x="675" y="1538">SCL</text>
+  <text x="675" y="1598">GND</text>
+  <text x="675" y="1641" class="small muted">Alert pins unused initially</text>
+  <text x="1130" y="1390" class="small warn">Voltage limit: 26 V</text>
+  <text x="1130" y="1430" class="small">Current range depends on</text>
+  <text x="1130" y="1465" class="small">shunts and board construction.</text>
+  <text x="1130" y="1530" class="small warn">Do not insert into motor,</text>
+  <text x="1130" y="1565" class="small warn">Jetson or servo power</text>
+  <text x="1130" y="1600" class="small warn">until ratings are checked.</text>
+
+  <text x="60" y="1715" class="heading">ONE HIGH-SIDE MEASUREMENT CHANNEL — ILLUSTRATION ONLY</text>
+  <rect x="60" y="1750" width="280" height="100" class="pending"/>
+  <text x="80" y="1790">Measured supply +</text>
+  <text x="80" y="1825" class="small">Low-voltage DC only</text>
+  <rect x="410" y="1775" width="120" height="45" class="pending"/>
+  <text x="431" y="1807" class="small">FUSE</text>
+  <path d="M340 1800H410M530 1800H650" class="pos"/>
+  <rect x="650" y="1750" width="430" height="100" class="pending"/>
+  <text x="675" y="1788">CHx VIN+ → shunt → CHx VIN−</text>
+  <text x="675" y="1825" class="small">Both terminals are in the positive wire</text>
+  <path d="M1080 1800H1190" class="pos"/>
+  <rect x="1190" y="1750" width="320" height="100" class="pending"/>
+  <text x="1210" y="1790">Load +</text>
+  <text x="1210" y="1825" class="small">Not a ground connection</text>
+  <path d="M140 1890H1420" class="gnd"/>
+  <circle cx="140" cy="1890" r="7" fill="#25313c"/><circle cx="1420" cy="1890" r="7" fill="#25313c"/>
+  <text x="140" y="1930" class="small">Supply −</text>
+  <text x="1270" y="1930" class="small">Load −</text>
+  <text x="450" y="1875" class="small">Common return / monitor GND / Orin pin 6</text>
+
+  <rect x="1670" y="1250" width="670" height="510" class="pending"/>
+  <text x="1700" y="1295" class="heading">OPTIONAL ULTIMATE GPS v3</text>
+  <text x="1700" y="1333" class="small">USB-A4 → USB-UART: verified 3.3 V signal logic</text>
+  <text x="1700" y="1363" class="tiny">GPS VIN accepts 3–5 V; use the adapter's verified USB 5 V.</text>
+  <rect x="1700" y="1380" width="260" height="305" class="box"/>
+  <text x="1720" y="1422">USB-UART</text>
+  <text x="1720" y="1478">USB 5 V output</text>
+  <text x="1720" y="1533">GND</text>
+  <text x="1720" y="1588">RX input</text>
+  <text x="1720" y="1643">TX output</text>
+  <rect x="2130" y="1380" width="180" height="305" class="box"/>
+  <text x="2150" y="1422">GPS v3</text>
+  <text x="2150" y="1478">VIN</text>
+  <text x="2150" y="1533">GND</text>
+  <text x="2150" y="1588">TX</text>
+  <text x="2150" y="1643">RX</text>
+  <path d="M1960 1470H2130" class="pos"/>
+  <path d="M1960 1525H2130" class="gnd"/>
+  <path d="M1960 1580H2130" class="usb"/>
+  <path d="M1960 1635H2130" class="usb future"/>
+  <text x="1700" y="1725" class="small">RX configuration wire optional; PPS / FIX / EN unused.</text>
+
+  <rect x="1670" y="1795" width="670" height="135" class="pending"/>
+  <text x="1700" y="1835" class="heading">MOBILE BATTERY / ARM / E-STOP</text>
+  <text x="1700" y="1870">Separate design; not energized by this bench sheet.</text>
+  <text x="1700" y="1905" class="small">Actual parts, fuse values and wire gauges still required.</text>
+
+  <path d="M60 1970H2340" class="rule"/>
+  <text x="60" y="2007" class="small">USB / data: blue  •  DC positive: red  •  return / GND: black  •  I²C: purple + amber. Colors here do not identify real cable colors.</text>
+  <text x="60" y="2043" class="small warn">POWER OFF BEFORE REWIRING. No bare battery voltage on sensor pins. HFI-A9 disconnected. Unverified raw connector pins intentionally omitted.</text>
+</svg>

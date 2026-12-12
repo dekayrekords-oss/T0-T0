@@ -1,0 +1,19 @@
+/* Styles for the cards arm_memory.js adds (6-axis arm, Where things are). */
+.extra-card { margin-top:16px; }
+.arm-allow { display:flex; align-items:center; gap:10px; min-height:44px; margin:0 0 4px; font-size:14px; }
+.arm-allow input { width:22px; height:22px; flex:0 0 22px; accent-color:var(--accent); }
+.extra-card .btn-group button { text-transform:capitalize; }
+/* 3.3.2: which servos are fitted */
+.servo-set { display:grid; gap:0; margin:0 0 2px; }
+.servo-switch { display:flex; align-items:center; gap:10px; min-height:44px; font-size:14px; }
+.servo-switch input { width:22px; height:22px; flex:0 0 22px; accent-color:var(--accent); }
+.servo-switch input:disabled + span { color:var(--muted); }
+.servo-switch .servo-state { margin-left:auto; font-size:12px; color:var(--muted); white-space:nowrap; }
+#servo-status { margin:0 0 10px; }
+.item-inputs { margin-bottom:12px; }
+.item-inputs input { flex:1 1 0; }
+.item-list { list-style:none; margin:12px 0 0; padding:0; }
+.item-list li { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border); font-size:14px; overflow-wrap:anywhere; }
+.item-list li button { flex-shrink:0; }
+.item-list:empty { display:none; }
+@media(max-width:340px) { .item-inputs { flex-wrap:wrap; } .item-inputs input { flex-basis:100%; } }

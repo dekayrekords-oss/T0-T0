@@ -1,0 +1,429 @@
+{
+  "purpose": "3D printed shell around existing Roomba bottom tier; retain existing tier",
+  "sensor": {
+    "model": "DFRobot SEN0628",
+    "quantity": 3,
+    "board_outline_mm": [
+      42,
+      27.5
+    ],
+    "overall_depth_mm": 11.5,
+    "pcb_thickness_mm": 1.6,
+    "mounting_hole_diameter_mm": 3.1,
+    "dimension_source": "https://wiki.dfrobot.com/sen0628/"
+  },
+  "layout": {
+    "front_sensors": 2,
+    "front_orientation": "angled outward",
+    "proposed_front_yaw_deg": [
+      -20,
+      20
+    ],
+    "front_yaw_confirmed": false,
+    "rear_sensors": 1,
+    "rear_orientation": "backward",
+    "side_ports": [
+      "USB",
+      "power"
+    ],
+    "side_unspecified": false,
+    "port_side": "viewer-left when facing robot front (robot-right)"
+  },
+  "required_access": "Cutouts behind each sensor for BOOT button, connector, DIP switches and cable insertion",
+  "roomba_mounts": {
+    "intended": "existing screw holes under top cover along outer edge",
+    "reference_pdf": "reference/roomba-600-oi.pdf",
+    "reference_page": 6,
+    "reference_title": "Roomba Internal Screw Boss Locations",
+    "compatibility_with_500_unverified": true,
+    "base_model": "iRobot Roomba 531",
+    "verification_status": "600-series reference drawing located; 531 hole-pattern compatibility not established by manufacturer documentation found so far"
+  },
+  "user_dimensions": {
+    "hole_edge_offset_mm": 19.05,
+    "original_height_text": "3/12 inches",
+    "center_edge_meaning_unconfirmed": true,
+    "corrected_height_text": "3 1/2 inches, confirmed by user"
+  },
+  "unknowns": [
+    "531 mounting pattern verification and selection of existing holes",
+    "USB and power panel connector models",
+    "printer bed dimensions",
+    "LED part and current limiting circuit",
+    "power-regulator heat load and installed airflow",
+    "Screen active-area centering, exact glass/header dimensions and PCB hole coordinates"
+  ],
+  "optional_additions_unconfirmed": [
+    "stop button",
+    "main power switch",
+    "expansion panel"
+  ],
+  "shell": {
+    "overall_height_mm": 88.9,
+    "overall_height_inches": 3.5,
+    "height_confirmed": true,
+    "lower_plate_diameter_mm": 292.1,
+    "lower_plate_diameter_inches": 11.5,
+    "upper_plate_diameter_mm": 241.3,
+    "upper_plate_diameter_inches": 9.5,
+    "upper_plate_interpretation": "9/12 interpreted as 9 1/2 inches, consistent with height notation",
+    "wall_thickness_draft_mm": 3,
+    "diametral_clearance_draft_mm": 1.2,
+    "four_quarter_panels": true,
+    "joining": "Three 8 x 4 mm magnet pairs per seam; 24 magnets total",
+    "magnet_thickness_confirmed": true,
+    "magnet_pocket_diameter_mm": 8.3,
+    "tape_mounting": {
+      "lip_width_mm": 25,
+      "recessed_lane_width_mm": 20,
+      "lane_depth_mm": 1,
+      "surface": "Under existing lower plate"
+    },
+    "magnet_diameter_mm": 8.0,
+    "magnet_thickness_mm": 4.0,
+    "magnet_pocket_depth_mm": 4.2,
+    "magnet_pairs_per_seam": 3
+  },
+  "draft_status": {
+    "cad_generated": true,
+    "stl_checks_passed": true,
+    "assembly_collision_check_passed": true,
+    "final_fit_unverified": true,
+    "shell_outer_diameter_mm": 299.3,
+    "sensor_brackets_removable": true,
+    "bottom_flange_location": "3 mm below lower plate; revised to avoid plate overlap",
+    "base_IR_clearance": "No notch; first plate underside 25.4 mm above Roomba top"
+  },
+  "existing_robot_reference": {
+    "assembly_step": "robot_reference/output/robot_photo_reference.step",
+    "blender_model": "robot_reference/output/robot_photo_reference.blend",
+    "source": "robot_reference/build_robot.py",
+    "status": "Plate diameters, bottom-tier height and clear-tower height use user dimensions; other geometry remains estimated",
+    "tower_height_mm": 393.7,
+    "tower_height_inches": 15.5,
+    "tower_height_confirmed": true,
+    "tower_height_datum": "upper black plate surface to clear platform top",
+    "tower_width_estimate_mm": 152.4,
+    "top_platform_rearward_offset_estimate_mm": 65.0,
+    "profile_revision": "Ruler photos 920-931: hanging top tabs, narrower middle and flared flat feet; dimensions remain estimates",
+    "lower_plate_to_roomba_top_clearance_mm": 25.4,
+    "lower_plate_to_roomba_top_clearance_confirmed": true
+  },
+  "cover_fit_preview": {
+    "assembly_step": "fit_preview/robot_with_cover_DRAFT.step",
+    "blender": "fit_preview/robot_with_cover_DRAFT.blend",
+    "radial_plate_clearance_mm": 0.6,
+    "reference_intersection_checks": 32,
+    "manufacturing_fit_verified": false,
+    "ports": "Blank panel pending USB/power connector models",
+    "base_IR_notch": false,
+    "cover_lip_to_roomba_top_clearance_mm": 22.4
+  },
+  "appearance": {
+    "selected_style": "Imperial droid",
+    "shell": "charcoal",
+    "status_lights": "six red 5 mm LED sockets",
+    "screen": "GC9A01 round 1.28 inch display, 33 mm aperture",
+    "geometry": {
+      "style": "Star Wars Imperial droid",
+      "physical_details": [
+        "seven chamfered armor plate outlines with closed angular seams",
+        "segmented upper cap and radial top-rim seams",
+        "six-spoke raised Imperial crest",
+        "raised I-531 unit designation"
+      ],
+      "plate_relief_mm": 0.0,
+      "plate_layout": [
+        [
+          "front_visor_plate",
+          0,
+          45,
+          190,
+          78,
+          10
+        ],
+        [
+          "front_left_flank",
+          58,
+          44,
+          62,
+          76,
+          9
+        ],
+        [
+          "front_right_flank",
+          -58,
+          44,
+          62,
+          76,
+          9
+        ],
+        [
+          "fan_plate",
+          90,
+          45,
+          72,
+          78,
+          7
+        ],
+        [
+          "crest_plate",
+          115,
+          45,
+          52,
+          76,
+          9
+        ],
+        [
+          "rear_sensor_plate",
+          180,
+          44,
+          76,
+          76,
+          7
+        ],
+        [
+          "service_plate",
+          -90,
+          45,
+          88,
+          78,
+          8
+        ]
+      ],
+      "emboss_height_mm": 0.8,
+      "groove_depth_mm": 0.7,
+      "groove_width_mm": 1.6,
+      "minimum_nominal_wall_at_grooves_mm": 2.3,
+      "feature_keepout_checks": [
+        {
+          "feature": 0,
+          "keepout": 0,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 1,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 2,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 3,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 4,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 5,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 6,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 7,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 8,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 9,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 10,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 11,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 12,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 13,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 14,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 0,
+          "keepout": 15,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 0,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 1,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 2,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 3,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 4,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 5,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 6,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 7,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 8,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 9,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 10,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 11,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 12,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 13,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 14,
+          "overlap_mm3": 0.0,
+          "passed": true
+        },
+        {
+          "feature": 1,
+          "keepout": 15,
+          "overlap_mm3": 0.0,
+          "passed": true
+        }
+      ],
+      "filament_finish": "Details are part of the shell mesh. Charcoal filament and optional red/silver paint provide the finish; STL does not encode colors."
+    }
+  },
+  "cooling": {
+    "fan_mm": [
+      40,
+      40,
+      10
+    ],
+    "fan_bearing_deg": 90,
+    "fan_center_height_mm": 55,
+    "fan_mount_hole_pitch_mm": 32,
+    "mount_hole_diameter_mm": 3.3,
+    "fan_guard_spacing_mm": 2,
+    "fan_grille_open_area_mm2": 591.3408871370937,
+    "intake_free_area_local_mm2": 1779.2920065876974,
+    "intake_slots": 48,
+    "intake_slot_mm": [
+      3,
+      13
+    ],
+    "air_path": "Low front/service/rear intakes to higher robot-left fan exhaust",
+    "hole_pattern_source": "https://www.noctua.at/en/products/nf-a4x10-5v/specifications",
+    "screen_source": "https://www.amazon.com/dp/B0H7HWTKQ9",
+    "screen": "33 mm round aperture; removable 42 x 54 mm bezel; 36 x 44 x 2.8 mm board clearance and top header notch; PCB fastening by tape to bezel, exact hole pattern unverified",
+    "leds": "Six generic 5 mm red LEDs in 5.2 mm sockets; current limiting and wiring supplied separately",
+    "electronics": [
+      "Arduino",
+      "two power regulators",
+      "battery",
+      "three ToF sensors",
+      "flight controller",
+      "GPS",
+      "USB hub"
+    ],
+    "thermal_validation": "Installed airflow and heat load are unmeasured. Check regulator and battery temperatures under sustained load."
+  }
+}

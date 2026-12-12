@@ -1,0 +1,71 @@
+{
+  "plate_diameter": 292.1,
+  "upper_plate_diameter": 241.3,
+  "height": 88.9,
+  "diametral_clearance": 1.2,
+  "wall": 3.0,
+  "base_flange_width": 25.0,
+  "base_flange_thickness": 3.0,
+  "tape_lane_width": 20.0,
+  "tape_lane_depth": 1.0,
+  "tape_lane_inner_margin": 1.5,
+  "front_yaw": 20.0,
+  "sensor_center_height": 44.45,
+  "seam_tab_radial_width": 16.0,
+  "seam_tab_height": 16.0,
+  "magnet_diameter": 8.0,
+  "magnet_diametral_clearance": 0.3,
+  "magnet_thickness": 4.0,
+  "magnet_thickness_confirmed": true,
+  "seam_tab_levels": [
+    22.0,
+    44.45,
+    66.0
+  ],
+  "magnet_depth_clearance": 0.2,
+  "magnet_back_wall": 2.0,
+  "fan_size": [
+    40,
+    40,
+    10
+  ],
+  "fan_angle": 90,
+  "fan_center_height": 55,
+  "fan_hole_pitch": 32,
+  "fan_grille_bore": 36,
+  "intake_angles": [
+    -90,
+    0,
+    180,
+    205
+  ],
+  "intake_center_height": 14,
+  "intake_slot_width": 3,
+  "intake_slot_height": 13,
+  "intake_slots_per_bank": 12,
+  "screen_center_height": 48,
+  "screen_aperture": 33,
+  "led_angles": [
+    -20,
+    20
+  ],
+  "led_center_height": 76,
+  "led_hole_diameter": 5.2,
+  "screen_module_mm": [
+    36,
+    44,
+    2.8
+  ],
+  "screen_bezel_mm": [
+    42,
+    54,
+    3
+  ],
+  "screen_type": "GC9A01 1.28 inch round 240x240, 8-pin square board",
+  "imperial_emboss_height": 0.8,
+  "imperial_groove_depth": 0.7,
+  "imperial_groove_width": 1.6,
+  "imperial_badge_angle": 115,
+  "imperial_badge_height": 50,
+  "imperial_plate_relief": 0.0
+}

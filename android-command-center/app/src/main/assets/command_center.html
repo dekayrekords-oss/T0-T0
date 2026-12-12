@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Toto Remote 3</title>
+<link rel="stylesheet" href="app_v2.css">
+<link rel="stylesheet" href="arm_memory.css">
+<link rel="stylesheet" href="map_3d.css">
+<link rel="stylesheet" href="app3.css">
+</head>
+<body data-connection="offline" data-screen="drive">
+
+<!-- Always on screen: who you are connected to, power, wheel lock, STOP -->
+<header id="hud" class="t-hud">
+  <button id="hud-link" type="button" class="t-link" aria-label="Connection">
+    <span id="conn-dot" class="conn-dot"></span>
+    <span class="t-link-text"><strong>Toto</strong><span id="conn-pill">Connecting…</span></span>
+  </button>
+  <button id="hud-battery" type="button" class="t-chip t-batt" aria-label="Battery">
+    <span class="t-batt-icon"><span id="hud-batt-fill"></span></span><span id="hud-batt-text">—</span>
+  </button>
+  <button id="tether-btn" type="button" class="t-chip t-tether" disabled>Wheels —</button>
+  <button id="notif-bell-btn" type="button" class="t-chip notif-bell" aria-label="Notifications">🔔<span id="notif-badge" class="notif-badge" data-count="0">0</span></button>
+  <button id="stop-btn" type="button" class="t-stop" disabled>STOP</button>
+</header>
+<p id="safety-status" class="t-alert" role="status" aria-live="polite" hidden></p>
+
+<main class="t-main" id="main-content">
+
+  <!-- ============ DRIVE ============ -->
+  <section id="screen-drive" class="t-screen" data-screen="drive">
+    <div class="t-drive">
+      <div class="t-drive-view">
+        <div class="t-cam" id="drive-cam-box">
+          <canvas id="drive-phone-cam" width="640" height="480" aria-label="Front camera"></canvas>
+          <canvas id="drive-rear-cam" class="t-cam-pip" width="320" height="240" aria-label="Rear camera"></canvas>
+          <div class="t-cam-top">
+            <span id="drive-ahead-chip" class="t-tag">Ahead —</span>
+            <span id="dpad-vision-bar" class="t-tag" hidden></span>
+            <span id="dpad-rear-bar" class="t-tag" hidden></span>
+          </div>
+          <div class="t-cam-off" id="drive-cam-off" hidden>Cameras off</div>
+          <div class="t-seg t-cam-seg" role="group" aria-label="Camera view">
+            <button type="button" data-cam="front" class="on">Front</button>
+            <button type="button" data-cam="rear">Rear</button>
+            <button type="button" data-cam="off">Off</button>
+          </div>
+        </div>
+        <div class="t-aware">
+          <canvas id="drive-radar" width="360" height="360" aria-label="Obstacles around Toto"></canvas>
+          <dl class="t-clear" id="drive-clear">
+            <div data-dir="front"><dt>Ahead</dt><dd>—</dd></div>
+            <div data-dir="left"><dt>Left</dt><dd>—</dd></div>
+            <div data-dir="right"><dt>Right</dt><dd>—</dd></div>
+            <div data-dir="rear"><dt>Behind</dt><dd>—</dd></div>
+            <div data-dir="heading"><dt>Heading</dt><dd>—</dd></div>
+            <div data-dir="where"><dt>Where</dt><dd>—</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="t-drive-ctl">
+        <div class="t-drive-row">
+          <div class="t-seg" role="group" aria-label="Drive speed" id="drive-speed">
+            <button type="button" data-drive-speed="slow">Slow</button>
+            <button type="button" data-drive-speed="normal" class="on">Normal</button>
+            <button type="button" data-drive-speed="fast">Fast</button>
+          </div>
+          <span id="dpad-state-badge" class="t-tag">Stopped</span>
+        </div>
+        <div class="t-stick-wrap">
+          <div class="t-side" id="drive-head-col">
+            <span class="t-side-label">Head</span>
+            <button type="button" id="dpad-iphone-up" data-v14-gaze="18" aria-label="Look up"><span class="t-more">Look up</span><span class="t-less">Up</span></button>
+            <button type="button" id="dpad-iphone-level" data-v14-gaze="neutral">Level</button>
+            <button type="button" id="dpad-iphone-floor" data-v14-gaze="-35" aria-label="Look down"><span class="t-more">Look down</span><span class="t-less">Down</span></button>
+            <button type="button" id="drive-spin" data-gesture="curious_scan" aria-label="Look around"><span class="t-more">Look around</span><span class="t-less">Around</span></button>
+          </div>
+          <div id="stick" class="t-stick" role="group" aria-label="Drive pad: hold and drag to drive, let go to stop" tabindex="0">
+            <div class="t-stick-arrows" aria-hidden="true"><i data-a="forward"></i><i data-a="forward_right"></i><i data-a="right"></i><i data-a="reverse_right"></i><i data-a="reverse"></i><i data-a="reverse_left"></i><i data-a="left"></i><i data-a="forward_left"></i></div>
+            <div id="stick-knob" class="t-stick-knob"></div>
+            <div id="stick-lock" class="t-stick-lock" hidden><strong id="stick-lock-title">Wheels locked</strong><button type="button" id="stick-unlock" class="primary">Unlock wheels</button></div>
+          </div>
+          <div class="t-side" id="drive-go-col">
+            <span class="t-side-label">Go</span>
+            <button type="button" id="drive-come" class="t-call" aria-label="Come here"><span class="t-more">Come here</span><span class="t-less">Come</span></button>
+            <button type="button" id="drive-follow" class="t-call" aria-pressed="false" aria-label="Follow me"><span class="t-more">Follow me</span><span class="t-less">Follow</span></button>
+            <button type="button" id="drive-go-dock" data-goal="dock">Dock</button>
+          </div>
+        </div>
+        <p id="dpad-status" class="t-hint" role="status">Hold the pad and drag to drive. Let go to stop.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MAP ============ -->
+  <section id="screen-map" class="t-screen" data-screen="map" hidden>
+    <div id="panel-map" class="t-map">
+      <div class="t-map-stage" id="map-stage">
+        <canvas id="map-canvas" aria-label="House map. Tap a spot to send Toto there."></canvas>
+        <div class="t-map-info">
+          <span id="map-where-chip" class="t-tag">Waiting for map…</span>
+          <span id="map-lock-chip" class="t-tag" hidden></span>
+          <span id="map-slam-stats" class="t-tag" hidden></span>
+          <span id="map-phone-depth-pill" class="t-tag" hidden></span>
+        </div>
+        <div class="map-toolbar t-map-tools">
+          <button type="button" id="map-zoom-in" aria-label="Zoom in">+</button>
+          <button type="button" id="map-zoom-out" aria-label="Zoom out">−</button>
+          <button type="button" id="map-fit" aria-label="Show whole map">Fit</button>
+          <button type="button" id="map-center-toto" aria-label="Follow Toto">Follow</button>
+          <button type="button" id="map-measure" aria-label="Measure a distance">Measure</button>
+          <button type="button" id="map-layers-btn" aria-label="Map layers">Layers</button>
+          <button type="button" id="map-3d-toggle" title="View the map as a 3D room">🧊 3D</button>
+          <button type="button" id="map-house-toggle" title="View the 3D model of the house">🏠 House</button>
+        </div>
+        <div id="map-layers" class="t-pop" hidden>
+          <label><input type="checkbox" data-layer="lidar" checked> Live lidar</label>
+          <label><input type="checkbox" data-layer="square" checked> Square up walls</label>
+          <label><input type="checkbox" data-layer="lock" checked> Lidar lock (fit Toto to walls)</label>
+          <label><input type="checkbox" data-layer="trail" checked> Trail</label>
+          <label><input type="checkbox" data-layer="places" checked> Places</label>
+          <label><input type="checkbox" data-layer="grid" checked> 1 m grid</label>
+          <label><input type="checkbox" data-layer="specks"> Show faint specks</label>
+          <label><input type="checkbox" data-layer="metric"> Metres only</label>
+        </div>
+        <div id="map-sheet" class="t-sheet" hidden></div>
+        <div id="map-locations" class="t-locs" hidden aria-label="Saved map locations"></div>
+      </div>
+      <div class="t-map-dock">
+        <div id="map-places-list" class="t-places" aria-label="Saved places"></div>
+        <div class="t-map-actions">
+          <button type="button" id="pin-here-btn">＋ Save this spot</button>
+          <button type="button" id="pin-pick-btn">＋ Pick a spot</button>
+          <button type="button" id="map-tools-btn">Map tools</button>
+          <button type="button" id="map-locations-btn">Locations</button>
+        </div>
+        <div id="map-tools" class="t-tools" hidden>
+          <button type="button" id="map-scan-now">Add a lidar scan here</button>
+          <button type="button" id="map-clean-btn">Clean up specks</button>
+          <button type="button" id="map-pin-dock-here-btn">Dock is here</button>
+          <button type="button" id="map-fresh-room-btn" class="warn">Rebuild map from here</button>
+          <button type="button" id="map-reset-btn" class="danger">Reset Map</button>
+          <button type="button" id="map-relock-btn">Re-fit lidar to walls</button>
+        </div>
+        <p id="map-action-toast" class="t-hint" role="status"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LIVE: cameras, sensors, health ============ -->
+  <section id="screen-live" class="t-screen t-scroll" data-screen="live" hidden>
+    <div class="t-seg t-subtabs" id="live-subtabs" role="tablist">
+      <button type="button" data-sub="cameras" class="on">Cameras</button>
+      <button type="button" data-sub="ai">AI &amp; Meow</button>
+      <button type="button" data-sub="sensors">Sensors</button>
+      <button type="button" data-sub="health">Health</button>
+      <button type="button" data-sub="house">House</button>
+    </div>
+
+    <div data-pane="live:cameras">
+      <div class="t-eyes" id="live-eyes">
+        <div class="t-eye-row main">
+          <figure class="t-eye" data-eye="phone" style="flex-grow:0.75">
+            <canvas id="sensor-phone" width="480" height="640" aria-label="iPhone head camera"></canvas>
+            <figcaption><b>iPhone</b><span id="phone-cam-status">—</span></figcaption>
+          </figure>
+          <figure class="t-eye" data-eye="rgb" style="flex-grow:1.333">
+            <canvas id="sensor-rgb" width="640" height="480" aria-label="Kinect colour camera"></canvas>
+            <figcaption><b>Kinect</b><span id="rgb-status">—</span></figcaption>
+          </figure>
+        </div>
+        <div class="t-eye-row">
+          <figure class="t-eye" data-eye="rear" style="flex-grow:1.333">
+            <canvas id="sensor-rear" width="320" height="240" aria-label="Rear camera"></canvas>
+            <figcaption><b>Rear</b><span id="rear-cam-status">—</span></figcaption>
+          </figure>
+          <figure class="t-eye" data-eye="depth" style="flex-grow:1.333">
+            <canvas id="sensor-depth" width="640" height="480" aria-label="Kinect depth"></canvas>
+            <figcaption><b>Depth</b><span id="depth-status">—</span></figcaption>
+          </figure>
+        </div>
+      </div>
+      <div class="t-tagbar">
+        <button type="button" id="live-tag-btn">🏷 Tag something he sees</button>
+        <span id="live-tag-hint" class="t-hint">Tap a picture to make it big.</span>
+      </div>
+      <div class="btn-group" id="live-quick-curate" style="margin:6px 0 6px;">
+        <button type="button" data-curate="mochi">🐾 Save as Mochi</button>
+        <button type="button" data-curate="bonez">🐾 Save as Bonez</button>
+        <button type="button" data-curate="food_bowl">🥣 Food Bowl</button>
+        <button type="button" data-curate="water_bowl">💧 Water Bowl</button>
+        <button type="button" data-curate="hard_negative" class="warn">❌ Not a Cat (Pillow)</button>
+      </div>
+      <div class="btn-group" id="live-quick-missions" style="margin:0 0 8px;">
+        <button type="button" class="primary" data-mission="Go find Mochi">🔍 Find Mochi</button>
+        <button type="button" class="primary" data-mission="Go find Bonez">🔍 Find Bonez</button>
+        <button type="button" data-mission="Go check the food bowls">🥣 Check Bowls</button>
+      </div>
+      <div id="live-tag-sheet" class="t-tagsheet" hidden></div>
+      <p class="t-hint">Boxes and names are what Toto’s own vision reports. Pictures are shown live only; the app never saves them.</p>
+      <section class="card">
+        <div class="card-head"><h2>What Toto sees</h2><span id="sees-count"></span></div>
+        <div class="card-body"><div id="sees-list" class="t-sees"></div></div>
+      </section>
+    </div>
+
+    <div data-pane="live:ai" hidden>
+      <div id="ai-inspector-root"></div>
+    </div>
+
+    <div data-pane="live:house" hidden>
+      <section class="card">
+        <div class="card-head"><h2>House cameras</h2></div>
+        <div class="card-body"><div id="house-cams" class="t-cams"></div></div>
+      </section>
+    </div>
+
+    <div data-pane="live:sensors" hidden>
+      <div id="live-sensors" class="t-sensors"></div>
+    </div>
+
+    <div data-pane="live:health" hidden>
+
+    <div class="t-tiles" id="status-tiles"></div>
+    <section class="card">
+      <div class="card-head"><h2>Checks</h2></div>
+      <div class="card-body">
+        <div class="btn-group" style="margin-bottom:0;">
+          <button id="btn-diag" type="button">Run 8-system check</button>
+          <button id="btn-scene" type="button">Describe what he sees</button>
+          <button id="btn-check-bowls-now" type="button">Check cat bowls</button>
+          <button id="btn-ask-cats-doing" type="button">What are the cats doing?</button>
+          <button id="btn-cats" type="button">Last cat sighting</button>
+        </div>
+      </div>
+    </section>
+    <details class="card" id="status-raw">
+      <summary class="card-head"><h2>All raw telemetry</h2><span>tap to open</span></summary>
+      <div class="card-body"><div id="status-raw-body" class="t-raw"></div></div>
+    </details>
+    </div>
+  </section>
+
+  <!-- ============ CHAT ============ -->
+  <section id="screen-chat" class="t-screen t-chat" data-screen="chat" hidden>
+    <div class="t-chat-main">
+      <header class="t-chat-head">
+        <button type="button" id="chat-new" class="t-icon-btn" aria-label="Start a new chat" title="New chat"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="t-chat-title"><b>Toto</b><span id="chat-model">not connected</span></div>
+        <button type="button" id="mind-open" class="t-mind-btn" aria-expanded="false"><i class="t-pulse"></i>Mind</button>
+      </header>
+      <button type="button" id="mind-ticker" class="t-mind-ticker" aria-label="What Toto is thinking. Tap to open his mind."><i class="t-pulse"></i><span id="mind-ticker-text">Waiting for Toto…</span></button>
+      <div id="chat-box" class="t-chat-log" role="log" aria-live="polite">
+        <div id="chat-empty" class="t-chat-empty">
+          <div class="t-ava big">T</div>
+          <h2 id="chat-welcome-msg">Connect to Toto, then ask me anything.</h2>
+          <div class="t-starters">
+            <button data-prompt="What are you thinking about right now?" type="button"><b>What’s on your mind?</b><span>Hear what he is thinking about</span></button>
+            <button data-prompt="What do you see right in front of you?" type="button"><b>What do you see?</b><span>Describe the room ahead</span></button>
+            <button data-prompt="Where are Mochi and Bonez?" type="button"><b>Where are the cats?</b><span>Last sightings of Mochi and Bonez</span></button>
+            <button data-prompt="What would you like to make with me today?" type="button"><b>Let’s make something</b><span>Ask for an idea to build together</span></button>
+          </div>
+        </div>
+      </div>
+      <div class="t-chat-compose">
+        <div class="t-quick" id="chat-quick">
+          <button data-prompt="Is anything in your way on the floor?" type="button">Anything in the way?</button>
+          <button data-prompt="What do you see behind you right now?" type="button">Behind you?</button>
+          <button data-prompt="How is your battery status right now?" type="button">Battery?</button>
+          <button data-prompt="Hey Toto, how has your day been and how are you feeling right now?" type="button">How was your day?</button>
+        </div>
+        <form id="chat-form-ui" class="t-composer">
+          <textarea id="chat-input-ui" rows="1" placeholder="Message Toto" aria-label="Message to Toto" autocomplete="off"></textarea>
+          <button type="button" id="chat-aloud" class="t-icon-btn" aria-label="Have Toto say these words out loud" title="Say it out loud on Toto’s speaker"><svg viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6L8 10zM16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg></button>
+          <button type="submit" id="chat-send" class="t-send" aria-label="Send"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toto's mind: opens over the chat on a phone, sits beside it on a wide screen -->
+    <aside id="mind-modal" class="t-mind-drawer" hidden aria-label="Toto’s mind">
+      <div class="t-mind-head">
+        <h2>Toto’s mind</h2>
+        <div class="t-pills"><span id="mind-mood-pill" class="mini-pill">Mood —</span><span id="mind-music-pill" class="mini-pill">Music idle</span></div>
+        <button id="mind-modal-close" type="button" class="t-icon-btn" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="t-mind-body">
+        <div class="t-mind-now">
+          <p class="t-mind-line"><span class="t-k">Thinking</span><span id="home-thinking-now">—</span></p>
+          <p class="t-mind-line"><span class="t-k">Wants</span><span id="home-wants-now">—</span></p>
+          <p id="home-why-now" class="t-hint"></p>
+        </div>
+          <div id="home-request-box" class="request-banner">
+            <strong id="home-req-title">Toto’s current wish</strong>
+            <p id="home-req-detail">Nothing waiting for you.</p>
+            <div id="home-req-actions" class="btn-group" style="margin-bottom:0;">
+              <button id="home-req-accept" type="button" class="primary" hidden>✓ Allow</button>
+              <button id="home-req-decline" type="button" class="danger">✕ Decline / pause</button>
+              <button id="hud-quick-decline-btn" type="button">Skip this wish</button>
+            </div>
+          </div>
+        <div class="t-pills" style="margin:8px 0;">
+          <span id="sheet-worker-pill" class="mini-pill">Workbench · —</span>
+          <span id="sheet-tether-pill" class="mini-pill">Wheels · —</span>
+          <span id="sheet-mic-pill" class="mini-pill">Mic · —</span>
+        </div>
+        <h3 class="section-label">Stream of thought <small id="mind-stream-live">live</small></h3>
+        <div id="mind-stream-list" class="t-stream"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ============ MAKE: the workbench, permission first ============ -->
+  <section id="screen-make" class="t-screen t-scroll" data-screen="make" hidden>
+    <div id="make-mount"></div>
+    <details class="card" id="make-classic">
+      <summary class="card-head"><h2>Toto’s world, diary and creations</h2><span>classic view</span></summary>
+      <div class="card-body" style="padding:6px;">
+
+      <div id="panel-workshop"><div id="workshop-mount"><section class="card"><div class="card-body">Loading Toto’s workshop…</div></section></div></div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ MORE ============ -->
+  <section id="screen-more" class="t-screen t-scroll" data-screen="more" hidden>
+    <div class="t-seg t-subtabs" id="more-subtabs" role="tablist">
+      <button type="button" data-sub="settings" class="on">Settings</button>
+      <button type="button" data-sub="moves">Moves</button>
+      <button type="button" data-sub="body">Body</button>
+      <button type="button" data-sub="life">Life</button>
+    </div>
+    <div data-pane="more:settings">
+
+    <section class="card">
+      <div class="card-head"><h2>Connection</h2><span id="ops-app-version">v3</span></div>
+      <div class="card-body">
+        <dl class="ops-health t-kv">
+          <div><dt>Connected through</dt><dd id="more-endpoint">—</dd></div>
+          <div><dt>Reply time</dt><dd id="more-rtt">—</dd></div>
+          <div><dt>Mode</dt><dd id="more-mode">—</dd></div>
+        </dl>
+        <div class="btn-group" style="margin-bottom:0;">
+          <button type="button" id="more-link-settings" class="primary">Connection &amp; password</button>
+          <button type="button" id="more-full-web">Open full web dashboard</button>
+          <button class="" id="open-build-model" type="button" disabled>Open 3D build model</button>
+        </div>
+        <p id="build-model-status" class="t-hint"></p>
+      </div>
+    </section>
+
+    <div id="panel-operations">
+    <section class="card">
+      <div class="card-head"><h2>Robot health &amp; admin</h2><button id="ops-refresh" type="button" style="min-height:32px;padding:4px 10px;">Refresh</button></div>
+      <div class="card-body">
+        <dl class="ops-health" aria-live="polite">
+          <div><dt>Brain battery (24 V)</dt><dd id="ops-main-battery">Waiting for Toto</dd></div>
+          <div><dt>Roomba battery</dt><dd id="ops-base-battery">Waiting for Toto</dd></div>
+          <div><dt>Drive controller</dt><dd id="ops-drive">Waiting for Toto</dd></div>
+          <div><dt>Voice</dt><dd id="ops-voice">Waiting for Toto</dd></div>
+          <div><dt>Current face</dt><dd id="ops-face">Waiting for Toto</dd></div>
+        </dl>
+        <div class="ops-actions" aria-label="Robot tools">
+          <button type="button" data-ops="controls" data-dashboard>Web drive controls</button>
+          <button type="button" data-ops="sensors" data-dashboard>Web sensor readings</button>
+          <button type="button" data-ops="conversation-api-settings" data-dashboard>Brain &amp; providers</button>
+          <button type="button" data-ops="memory" data-dashboard>Memory &amp; profiles</button>
+          <button type="button" data-ops="face-mode" data-dashboard id="btn-face">Face settings</button>
+          <button type="button" data-ops="terminal-toto">Toto terminal</button>
+          <button type="button" data-ops="terminal-lion">Meow Lion terminal</button>
+          <button type="button" data-ops="home-assistant">Home Assistant</button>
+          <button type="button" data-ops="alexa">Alexa app</button>
+          <button type="button" data-ops="build-project">Coding project</button>
+        </div>
+        <p id="ops-status" class="ops-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>Phone notifications</h2></div>
+      <div class="card-body">
+        <div class="btn-group">
+          <button id="btn-toggle-bg-notifs" type="button">🔔 Background Monitor: Off</button>
+          <button id="btn-send-test-notif" type="button">Send test notification</button>
+        </div>
+        <p id="ops-notif-status" class="ops-status" role="status"></p>
+      </div>
+    </section>
+    </div>
+
+    <div class="t-llm-head"><span id="power-pill" class="mini-pill" hidden>—</span></div>
+    <!-- LLM Model Selector, Orchestrator Hierarchy, Jetson/Meow Lion Models & API Keys -->
+    <section class="card" id="llm-selector-card">
+      <div class="card-head">
+        <h2>🧠 LLM Orchestrator, Models &amp; API Keys</h2>
+        <span id="llm-active-badge" class="status-chip playable">Local · qwen3:8b</span>
+      </div>
+      <div class="card-body">
+        <div id="llm-key-pills" class="btn-group" style="margin-bottom:8px;"></div>
+        <div style="display:grid;gap:8px;margin-bottom:8px;">
+          <label style="font-size:11.5px;color:#9cc0d4;">🎯 Thinking Hierarchy Orchestrator (Simple vs. Hard Thinking)</label>
+          <select id="app-orchestrator-mode" style="width:100%;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+            <option value="hierarchy">🎯 Smart Hierarchy Orchestrator (Simple -> Local/Small · Hard -> Cloud/Top Model)</option>
+            <option value="cloud_first">☁️ Cloud Flagship First (Auto-Fallback to Meow Lion / Jetson)</option>
+            <option value="local_only">🖥️ Local Only (Meow Lion + Toto Jetson — 100% On-Prem)</option>
+          </select>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="app-simple-target" style="flex:1;min-width:155px;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+              <option value="local_meow">Simple Thinking: 🦁 Meow Lion Local</option>
+              <option value="local_jetson">Simple Thinking: 🤖 Toto’s Jetson Body</option>
+              <option value="cloud_small">Simple Thinking: ⚡ Fast/Small Cloud</option>
+            </select>
+            <select id="app-hard-target" style="flex:1;min-width:155px;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+              <option value="cloud">Hard Thinking &amp; Verify: ☁️ Cloud Flagship</option>
+              <option value="local_meow">Hard Thinking &amp; Verify: 🦁 Meow Lion Local</option>
+              <option value="local_jetson">Hard Thinking &amp; Verify: 🤖 Toto’s Jetson Body</option>
+            </select>
+          </div>
+          <label style="font-size:11.5px;color:#9cc0d4;">🦁 Meow Lion Model &amp; 🤖 Toto’s Jetson Orin Model</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="app-local-model" style="flex:1;min-width:155px;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+              <option value="qwen3:8b">🦁 Meow Lion: qwen3:8b (Recommended)</option>
+              <option value="dolphin3:8b">🦁 Meow Lion: dolphin3:8b</option>
+              <option value="qwen2.5vl:7b">🦁 Meow Lion: qwen2.5vl:7b (Vision)</option>
+              <option value="qwen3:14b">🦁 Meow Lion: qwen3:14b (11GB Ceiling)</option>
+              <option value="qwen3:4b">🦁 Meow Lion: qwen3:4b (Fast 4B)</option>
+            </select>
+            <select id="app-jetson-model" style="flex:1;min-width:155px;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+              <option value="qwen3:4b">🤖 Toto Jetson: qwen3:4b (Recommended)</option>
+              <option value="qwen3:1.7b">🤖 Toto Jetson: qwen3:1.7b (Fast Reflex)</option>
+              <option value="llama3.2:3b">🤖 Toto Jetson: llama3.2:3b (Compact 3B)</option>
+              <option value="gemma3:4b">🤖 Toto Jetson: gemma3:4b (Multimodal 4B)</option>
+              <option value="qwen3:8b">🤖 Toto Jetson: qwen3:8b (Full 8B)</option>
+            </select>
+          </div>
+          <label style="font-size:11.5px;color:#9cc0d4;">☁️ Cloud Provider &amp; Top Flagship Models (GPT-6.2 / Claude 5.2 / Gemini 4 / OpenRouter)</label>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <select id="app-cloud-prov" style="flex:1;min-width:160px;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+              <option value="anthropic">Anthropic Claude (Fable 5.2 / Opus 5.5 / Sonnet 5.5 / Haiku 5.5)</option>
+              <option value="google_gemini">Google Gemini (Gemini 4 Neon / Carbon / Argon / Hydrogen / 3.8 Flash)</option>
+              <option value="openai">OpenAI (GPT-6.2 Astra Pro / Astra / Sol Pro / Sol / 6.1 Terra)</option>
+              <option value="openrouter">OpenRouter (Live Catalog · Gemini 4, GPT-6.2, Claude 5.2/5.5 &amp; Free)</option>
+              <option value="groq">Groq Free (Llama 3.3 70B &amp; QwQ 32B)</option>
+              <option value="cerebras">Cerebras Free (Qwen 3 32B &amp; Llama 3.3 70B)</option>
+            </select>
+            <select id="app-cloud-preset" style="flex:1;min-width:150px;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;"></select>
+          </div>
+          <input id="app-cloud-model" type="text" placeholder="Selected or custom model ID (e.g. gpt-6.2-astra-pro, claude-fable-5-2, gemini-4-neon, google/gemini-4-neon)…" style="width:100%;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+          <label style="font-size:11.5px;color:#9cc0d4;">🔑 API Keys (Saved 0600 on Meow Lion · Never Echoed Back)</label>
+          <input id="app-openai-key" type="password" placeholder="OpenAI API Key (sk-…)" autocomplete="off" style="width:100%;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+          <input id="app-anthropic-key" type="password" placeholder="Anthropic API Key (sk-ant-…)" autocomplete="off" style="width:100%;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+          <input id="app-other-key" type="password" placeholder="Gemini / Groq / OpenRouter / Cerebras API Key (for selected provider)" autocomplete="off" style="width:100%;background:#091520;color:#eaf4f8;border:1px solid #234056;border-radius:9px;padding:8px;">
+        </div>
+        <div class="btn-group" style="margin-bottom:4px;">
+          <button id="app-save-llm-btn" type="button" class="primary">💾 Save Orchestrator &amp; Models</button>
+          <button id="app-test-llm-btn" type="button" class="info">⚡ Test Selected Cloud Model</button>
+          <button id="app-refresh-or-btn" type="button" class="info">🔄 Live OpenRouter List</button>
+          <button id="app-clear-llm-btn" type="button" class="warn">🗑️ Clear Active Key</button>
+        </div>
+        <p id="app-llm-status" style="margin:4px 0 0;font-size:12px;color:#6ee7be;"></p>
+        <div id="app-openrouter-recent" style="font-size:11px;color:#9cc0d4;margin-top:4px;line-height:1.4;"></div>
+      </div>
+    </section>
+    </div>
+    <div data-pane="more:moves" hidden>
+      <div id="moves-studio-mount"></div>
+    </div>
+    <div data-pane="more:body" hidden>
+      <div id="panel-controls">
+      <section class="card" id="controls-body-card">
+        <div class="card-head"><h2>Head, gestures &amp; sounds</h2><span>live hardware</span></div>
+        <div class="card-body">
+        <h3 class="section-label">Mounted iPhone V14 Gaze (Eyes)</h3>
+        <div class="btn-group">
+          <button data-v14-gaze="-35" type="button" class="primary">📱 Cats &amp; Floor (-35°)</button>
+          <button data-v14-gaze="-20" type="button">📱 Path Ahead (-20°)</button>
+          <button data-v14-gaze="neutral" type="button">📱 Cruise Ahead (0°)</button>
+          <button data-v14-gaze="18" type="button">📱 Human Face (+18°)</button>
+        </div>
+
+        <h3 class="section-label">Kinect Neck Position</h3>
+        <div class="slider-row">
+          <label for="neck-slider">Pitch:</label>
+          <input id="neck-slider" type="range" min="-27.5" max="30" step="0.5" value="-5">
+          <strong id="neck-val">-5.0°</strong>
+        </div>
+        <div class="btn-group">
+          <button data-tilt="-25" type="button">Floor (-25°)</button>
+          <button data-tilt="-12" type="button">Cat (-12°)</button>
+          <button class="primary" data-tilt="-5" type="button">Cruise (-5°)</button>
+          <button data-tilt="0" type="button">Level (0°)</button>
+          <button data-tilt="18" type="button">Up (+18°)</button>
+          <button data-tilt="30" type="button">Face (+30°)</button>
+        </div>
+
+        <h3 class="section-label">Gestures</h3>
+        <div class="btn-group">
+          <button data-gesture="nod_yes" type="button">😊 Nod Yes</button>
+          <button data-gesture="shake_no" type="button">🤨 Shake No</button>
+          <button data-gesture="curious_scan" type="button">🧐 Curious Scan</button>
+          <button data-gesture="cat_peekaboo" type="button">🐾 Cat Peek-a-Boo</button>
+        </div>
+
+        <h3 class="section-label">Droid Sounds</h3>
+        <div class="btn-group">
+          <button data-motif="happy" type="button">🎵 Happy Trill</button>
+          <button data-motif="cat_chirp" type="button">🐾 Cat Chirp</button>
+          <button data-motif="curious" type="button">❓ Curious Rise</button>
+          <button data-motif="yes" type="button">✅ Binary Yes</button>
+          <button data-motif="no" type="button">⚠️ Binary No</button>
+        </div>
+
+        </div>
+      </section>
+      <div id="voice-commands-mount"></div>
+      </div>
+    </div>
+    <div data-pane="more:life" hidden>
+    <!-- Toto's Living Soul: Emotional Momentum, Personal Quirks & Daily Journal -->
+    <section class="card" id="home-soul-card">
+      <div class="card-head">
+        <h2>✨ Toto’s Living Soul</h2>
+        <div style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+          <span id="soul-whisper-pill" class="mini-pill rear-alert" hidden>🤫 Whisper Mode</span>
+          <span id="soul-mood-badge" class="status-chip playable">Steady</span>
+        </div>
+      </div>
+      <div class="card-body">
+        <p id="soul-momentum-summary" style="margin:0 0 8px;font-size:13px;color:#d6eaf3;">Connect to Toto to see his live mood inertia, evolving tastes, and daily journal.</p>
+        <div class="meters" style="grid-template-columns:repeat(2,1fr);margin-bottom:9px;">
+          <div class="meter"><div class="meter-top"><span>Warmth Inertia</span><span id="soul-val-txt">—</span></div><div class="meter-bar"><div id="soul-val-bar" class="meter-fill" style="width:55%"></div></div></div>
+          <div class="meter"><div class="meter-top"><span>Playful Energy</span><span id="soul-aro-txt">—</span></div><div class="meter-bar"><div id="soul-aro-bar" class="meter-fill" style="width:20%"></div></div></div>
+        </div>
+        <div id="soul-quirks-pills" class="btn-group" style="margin-bottom:8px;">
+          <span class="mini-pill">🌱 Learning favorite spots &amp; quirks…</span>
+        </div>
+        <div id="soul-journal-list" class="thought-stream" style="max-height:110px;margin-bottom:9px;"><div>No journal highlights yet today.</div></div>
+        <div class="btn-group" style="margin-bottom:0;">
+          <button id="btn-goodnight-patrol" type="button" class="info">🌙 Goodnight Patrol</button>
+          <button id="btn-soul-ask-day" type="button">📖 Ask About His Day</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toto's Virtual World Hero -->
+    <section class="card" id="home-world-card">
+      <div class="card-head">
+        <h2>🌍 Toto’s Virtual World</h2>
+        <span id="home-world-room">Cozy Workbench</span>
+      </div>
+      <div class="card-body">
+        <canvas id="home-world-canvas" class="world-canvas" width="640" height="360" aria-label="Animated scene of Toto in his virtual room"></canvas>
+        <p id="home-world-doing" style="margin:0 0 8px;font-size:13px;color:#d6eaf3;"></p>
+        <div class="meter" style="margin-bottom:9px;">
+          <div class="meter-top">
+            <span id="home-work-title">Virtual Project</span>
+            <span id="home-work-pct">0%</span>
+          </div>
+          <div class="meter-bar"><div id="home-work-bar" class="meter-fill" style="width:0%"></div></div>
+        </div>
+        <div id="home-blends-bar" class="btn-group" style="margin-bottom:9px;"></div>
+        <div class="btn-group" style="margin-bottom:0;">
+          <button id="home-open-latest-btn" type="button" class="primary" style="flex:1 1 200px;">▶ Open Latest Workshop Build</button>
+          <button id="home-goto-life-btn" type="button" class="info">Open Life &amp; Workshop →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Visual Blueprint of What Toto Is Making (3D Print CAD / Utility / Creation) -->
+    <section class="card" id="home-making-card">
+      <div class="card-head">
+        <h2>🔨 What Toto Is Making (Live Visual Preview)</h2>
+        <span id="home-making-badge" class="status-chip playable">3D CAD &amp; Tools</span>
+      </div>
+      <div class="card-body">
+        <canvas id="home-making-canvas" class="world-canvas" width="640" height="320" aria-label="Live 3D CAD and visual preview of what Toto is building"></canvas>
+        <div id="home-making-title" style="font-weight:700;font-size:14px;color:#eaf4f8;margin:4px 0 3px;">Loading Toto’s workbench blueprint…</div>
+        <p id="home-making-ver" style="margin:0 0 8px;font-size:12px;color:#6ee7be;"></p>
+        <div id="home-making-pills" class="btn-group" style="margin-bottom:8px;"></div>
+        <div id="home-making-why-box" class="changelog-box" hidden style="margin-bottom:8px;border-color:#38bdf8;color:#e0f2fe;"></div>
+        <div class="btn-group" style="margin-bottom:0;">
+          <button id="home-making-open-btn" type="button" class="primary">🔍 Full Interactive CAD / Tool</button>
+          <button id="home-making-why-btn" type="button" class="info">❓ Why?</button>
+          <button id="home-making-3d-btn" type="button" class="info">🖨️ Build Next 3D Print</button>
+          <button id="home-making-verify-btn" type="button">✅ Smart-Model Verify</button>
+          <button id="home-making-stop-btn" type="button" class="warn">⏸️ Stop Work</button>
+          <button id="home-making-remove-btn" type="button" class="danger">🗑️ Remove</button>
+        </div>
+      </div>
+    </section>
+    </div>
+  </section>
+</main>
+
+<nav class="t-nav" role="tablist" aria-label="Main screens">
+  <button type="button" role="tab" data-tab="drive" aria-selected="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v6M12 15v6M3 12h6M15 12h6"/></svg><span>Drive</span></button>
+  <button type="button" role="tab" data-tab="map" aria-selected="false"><svg viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/></svg><span>Map</span></button>
+  <button type="button" role="tab" data-tab="live" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="2.8"/></svg><span>Live</span><i id="nav-status-dot" class="t-navdot" hidden></i></button>
+  <button type="button" role="tab" data-tab="chat" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Chat</span><i id="nav-chat-dot" class="t-navdot" hidden></i></button>
+  <button type="button" role="tab" data-tab="make" aria-selected="false"><svg viewBox="0 0 24 24"><path d="M14.5 5.5a4 4 0 0 0-5 5L4 16v4h4l5.5-5.5a4 4 0 0 0 5-5L16 12l-3-1-1-3z"/></svg><span>Make</span><i id="nav-make-dot" class="t-navdot" hidden></i></button>
+  <button type="button" role="tab" data-tab="more" aria-selected="false"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg><span>More</span></button>
+</nav>
+
+<div id="t-toast" class="t-toast" role="status" aria-live="polite" hidden></div>
+
+
+<!-- Sandboxed Creation Player Modal with Bi-Directional Body Link Toggle -->
+<div id="player-modal" class="modal-backdrop" hidden>
+  <div class="modal-bar">
+    <strong id="player-title">Toto’s Creation</strong>
+    <div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">
+      <button id="player-body-link-btn" type="button" class="primary" style="min-height:30px;padding:3px 9px;font-size:11px;">🤖 Body Link: ON</button>
+      <button id="player-wheels-btn" type="button" style="min-height:30px;padding:3px 9px;font-size:11px;">🛞 Wiggles: Off</button>
+      <select id="player-version-select" style="background:#142736;color:#eaf4f8;border:1px solid #29455c;border-radius:8px;padding:4px 7px;font-size:11.5px;"></select>
+      <button id="player-why-btn" type="button" style="min-height:30px;padding:3px 9px;font-size:11.5px;">❓ Why?</button>
+      <button id="player-revisit-btn" type="button" class="info" style="min-height:30px;padding:3px 9px;font-size:11.5px;">✨ Improve</button>
+      <button id="player-stop-btn" type="button" class="warn" style="min-height:30px;padding:3px 9px;font-size:11.5px;">⏸️ Stop Work</button>
+      <button id="player-remove-btn" type="button" class="danger" style="min-height:30px;padding:3px 9px;font-size:11.5px;">🗑️ Remove</button>
+      <button id="player-close-btn" type="button" class="warn" style="min-height:30px;padding:3px 9px;font-size:11.5px;">Close</button>
+    </div>
+  </div>
+  <div id="player-changelog" style="font-size:11.5px;color:#b7d1df;margin-bottom:5px;padding:0 2px;"></div>
+  <iframe id="creation-frame" sandbox="allow-scripts" referrerpolicy="no-referrer" title="Toto Creation Sandbox"></iframe>
+</div>
+
+<!-- Notifications Inbox Modal Drawer -->
+<div id="notif-modal" class="modal-backdrop" hidden>
+  <div class="drawer-panel">
+    <div class="card-head">
+      <h2>🔔 Toto’s Notifications</h2>
+      <div style="display:flex;gap:6px;">
+        <button id="notif-mark-all-btn" type="button" style="min-height:32px;padding:4px 9px;">Mark Read</button>
+        <button id="notif-close-btn" type="button" class="warn" style="min-height:32px;padding:4px 9px;">Done</button>
+      </div>
+    </div>
+    <div id="notif-list" class="drawer-list"></div>
+  </div>
+</div>
+
+<!-- Mind & Thought Stream Modal Sheet -->
+<script src="map_engine.js"></script>
+<script src="core.js"></script>
+<script src="map_view.js"></script>
+<script src="locations.js"></script>
+<script src="house3d_core.js"></script>
+<script src="house3d.js"></script>
+<script src="cameras.js"></script>
+<script src="drive.js"></script>
+<script src="status.js"></script>
+<script src="live.js"></script>
+<script src="ai_inspector.js"></script>
+<script src="chat.js"></script>
+<script src="moves_ui.js"></script>
+<script src="voice_commands_ui.js"></script>
+<script src="workshop_ui.js"></script>
+<script src="make.js"></script>
+<script src="arm_memory.js"></script>
+<script src="map_sensors3d.js"></script>
+<script src="map_3d.js"></script>
+</body>
+</html>

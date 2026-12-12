@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Toto · Test camera</title><link rel="stylesheet" href="/test-camera.css"></head>
+<body><main><a href="/">← Robot dashboard</a><h1>Test camera</h1>
+<p>Point your phone at the whole robot and surrounding floor. Keep the phone stationary.</p>
+<p>Sharing sends up to 2 snapshots/second to the Jetson on your home network. Only the latest frame is kept in memory; it expires after 3 seconds. No recording or automatic AI forwarding. If you ask Codex to inspect a frame, that image is shared with Codex for analysis.</p>
+<p>This is not an emergency stop or continuous safety monitoring. Stay beside the robot during tests.</p>
+<label>Camera <select id="facing"><option value="environment">Rear camera</option><option value="user">Front camera</option></select></label>
+<div class="buttons"><button id="start">Start sharing</button><button id="stop" disabled>Stop sharing</button></div>
+<p id="status" role="status" aria-live="polite">Not sharing. Camera is off.</p>
+<video id="preview" autoplay muted playsinline></video>
+<p>Keep this page visible and your phone unlocked. Leaving the page stops sharing. If camera access is blocked, check the browser’s camera permission and HTTPS certificate trust.</p>
+</main><script src="/test-camera.js"></script></body></html>

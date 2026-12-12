@@ -1,0 +1,39 @@
+Category,Quantity,Part or kit,Assembly,Estimated print weight (g),Source or model
+Actuator,6,ST3215 serial bus servo,J1 through J6,,"V14 assembly guide, confirm mount and horn fit"
+Print,1,V14_base_frame,yaw_fixed,160.8,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_base_frame_print.stl
+Hardware,4,M4x20 SHCS + M4 nut + washer (platform mount),V14_base_frame,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,4,M4x20 SHCS + washer (hub beam),V14_base_frame,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,2,M3x8 SHCS + M3 nut (yaw servo side tabs),V14_base_frame,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_platform_backer,fixed,23.1,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_platform_backer_print.stl
+Print,1,V14_yaw_hub_beam,yaw_fixed,28.2,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_yaw_hub_beam_print.stl
+Hardware,2,608-2RS bearing 8x22x7,V14_yaw_hub_beam,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,1,8 mm OD x 6 mm ID aluminum tube x 51.2 mm + M5x60 bolt + M5 nyloc nut,V14_yaw_hub_beam,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_yaw_pinion_20T,yaw_fixed,8.7,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_yaw_pinion_20T_print.stl
+Hardware,4,M3x10 SHCS (yaw servo horn),V14_yaw_pinion_20T,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_yaw_gear_40T,yaw,24.1,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_yaw_gear_40T_print.stl
+Hardware,4,M3x16 SHCS (bolts gear to V14_yaw_carrier),V14_yaw_gear_40T,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_yaw_carrier,yaw,66.0,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_yaw_carrier_print.stl
+Hardware,4,M3 hex nuts (seated in carrier slots),V14_yaw_carrier,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_shoulder_mount,yaw,66.6,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_shoulder_mount_print.stl
+Hardware,4,M3x25 SHCS (bolts shoulder mount through 40T gear into yaw carrier),V14_shoulder_mount,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,1,6 mm steel rod x 12 mm (shoulder rear stub),V14_shoulder_mount,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_shoulder_link,shoulder,160.6,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_shoulder_link_print.stl
+Hardware,2,696-2RS bearing 6x15x5 (shoulder & elbow rear cheeks),V14_shoulder_link,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,8,M3x6 SHCS (shoulder & elbow horns),V14_shoulder_link,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_second_arm,elbow,194.3,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_second_arm_print.stl
+Hardware,1,6 mm steel rod x 12 mm (elbow rear stub),V14_second_arm,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,1,6 mm steel rod x 12 mm (wrist tilt rear stub),V14_second_arm,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_head_fork,tilt,51.0,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_head_fork_print.stl
+Hardware,1,696-2RS bearing 6x15x5 (wrist tilt rear cheek),V14_head_fork,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,2,6805-2RS bearing 25x37x7 (head turn),V14_head_fork,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,4,M3x6 SHCS (wrist tilt horn),V14_head_fork,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,2,M3x8 SHCS (head servo side tabs),V14_head_fork,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_head_hub,head_yaw,12.7,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_head_hub_print.stl
+Hardware,4,M3x10 SHCS (open-access into J5 head turn servo horn),V14_head_hub,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,4,M3 hex nuts (for bolting V14_roll_housing on top),V14_head_hub,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_roll_housing,head_yaw,26.7,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_roll_housing_print.stl
+Hardware,4,M3x12 SHCS (bolts outside flange to V14_head_hub),V14_roll_housing,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,2,M3x8 SHCS (phone roll servo rear tabs),V14_roll_housing,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Print,1,V14_imperial_magsafe_disc,head_face,35.7,cad/curved_phone_neck/v14_imperial_streamlined/print/V14_imperial_magsafe_disc_print.stl
+Hardware,4,M3x8 SHCS (direct to phone roll servo horn),V14_imperial_magsafe_disc,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json
+Hardware,3,M3x6 flat-point set screw + M3 nut (MagSafe puck rim lock),V14_imperial_magsafe_disc,,cad/curved_phone_neck/v14_imperial_streamlined/source/parts_v14.json

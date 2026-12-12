@@ -1,0 +1,422 @@
+{
+  "version": "V14 Imperial Streamlined (Support-Free Print Set)",
+  "date": "2026-10-19",
+  "total_parts": 13,
+  "total_solid_petg_g": 1189.2,
+  "total_estimated_print_petg_g": 858.5,
+  "parts": [
+    {
+      "name": "V14_base_frame",
+      "group": "yaw_fixed",
+      "qty": 1,
+      "tris": 8184,
+      "watertight": true,
+      "vol_cm3": 175.9,
+      "solid_g": 223.4,
+      "est_print_g": 160.8,
+      "print_size_mm": [
+        149.0,
+        100.0,
+        116.6
+      ],
+      "local_bounds": [
+        [
+          -79.0,
+          -40.0,
+          -50.0
+        ],
+        [
+          70.0,
+          76.6,
+          50.0
+        ]
+      ],
+      "hardware": [
+        "4 x M4x20 SHCS + M4 nut + washer (platform mount)",
+        "4 x M4x20 SHCS + washer (hub beam)",
+        "2 x M3x8 SHCS + M3 nut (yaw servo side tabs)"
+      ],
+      "note": "One-piece twin-wall Imperial base frame with side armor panels & louvers. Prints upside-down (top plate on bed), no supports."
+    },
+    {
+      "name": "V14_platform_backer",
+      "group": "fixed",
+      "qty": 1,
+      "tris": 3852,
+      "watertight": true,
+      "vol_cm3": 25.3,
+      "solid_g": 32.1,
+      "est_print_g": 23.1,
+      "print_size_mm": [
+        90.0,
+        100.0,
+        3.0
+      ],
+      "local_bounds": [
+        [
+          -40.0,
+          -50.0,
+          6.0
+        ],
+        [
+          50.0,
+          50.0,
+          9.0
+        ]
+      ],
+      "hardware": [],
+      "note": "Top clamping backer plate with Imperial dorsal louvers. Prints flat, detail face up, no supports."
+    },
+    {
+      "name": "V14_yaw_hub_beam",
+      "group": "yaw_fixed",
+      "qty": 1,
+      "tris": 5410,
+      "watertight": true,
+      "vol_cm3": 30.9,
+      "solid_g": 39.2,
+      "est_print_g": 28.2,
+      "print_size_mm": [
+        60.8,
+        37.2,
+        24.0
+      ],
+      "local_bounds": [
+        [
+          -12.0,
+          -18.6,
+          -30.4
+        ],
+        [
+          12.0,
+          18.6,
+          30.4
+        ]
+      ],
+      "hardware": [
+        "2 x 608-2RS bearing 8x22x7",
+        "1 x 8 mm OD x 6 mm ID aluminum tube x 51.2 mm + M5x60 bolt + M5 nyloc nut"
+      ],
+      "note": "Fuses V11_yaw_hub_beam + 2x axle spacers into one self-spacing beam. Prints flat on back face, no supports."
+    },
+    {
+      "name": "V14_yaw_pinion_20T",
+      "group": "yaw_fixed",
+      "qty": 1,
+      "tris": 5968,
+      "watertight": true,
+      "vol_cm3": 6.9,
+      "solid_g": 8.7,
+      "est_print_g": 8.7,
+      "print_size_mm": [
+        33.0,
+        33.0,
+        12.0
+      ],
+      "local_bounds": [
+        [
+          -61.49,
+          26.5,
+          -16.49
+        ],
+        [
+          -28.51,
+          38.5,
+          16.49
+        ]
+      ],
+      "hardware": [
+        "4 x M3x10 SHCS (yaw servo horn)"
+      ],
+      "note": "15-deg helical 20T pinion with top-face Imperial ring. Prints 100% flat on bed, no supports."
+    },
+    {
+      "name": "V14_yaw_gear_40T",
+      "group": "yaw",
+      "qty": 1,
+      "tris": 9696,
+      "watertight": true,
+      "vol_cm3": 26.4,
+      "solid_g": 33.5,
+      "est_print_g": 24.1,
+      "print_size_mm": [
+        63.0,
+        63.0,
+        12.9
+      ],
+      "local_bounds": [
+        [
+          -31.5,
+          26.5,
+          -31.5
+        ],
+        [
+          31.5,
+          39.4,
+          31.5
+        ]
+      ],
+      "hardware": [
+        "4 x M3x16 SHCS (bolts gear to V14_yaw_carrier)"
+      ],
+      "note": "Separate bolt-on 15-deg helical 40T driven gear. Prints 100% flat on bed (2155 mm2 contact), no supports."
+    },
+    {
+      "name": "V14_yaw_carrier",
+      "group": "yaw",
+      "qty": 1,
+      "tris": 5584,
+      "watertight": true,
+      "vol_cm3": 72.2,
+      "solid_g": 91.7,
+      "est_print_g": 66.0,
+      "print_size_mm": [
+        81.5,
+        55.0,
+        45.0
+      ],
+      "local_bounds": [
+        [
+          -22.5,
+          -28.5,
+          -22.5
+        ],
+        [
+          59.0,
+          26.5,
+          22.5
+        ]
+      ],
+      "hardware": [
+        "4 x M3 hex nuts (seated in carrier slots)"
+      ],
+      "note": "Under-deck dual-608 bearing carrier. Prints 100% flat on bed (2003 mm2 contact), no supports."
+    },
+    {
+      "name": "V14_shoulder_mount",
+      "group": "yaw",
+      "qty": 1,
+      "tris": 6750,
+      "watertight": true,
+      "vol_cm3": 72.9,
+      "solid_g": 92.5,
+      "est_print_g": 66.6,
+      "print_size_mm": [
+        68.8,
+        54.6,
+        46.7
+      ],
+      "local_bounds": [
+        [
+          -13.3,
+          26.01,
+          -26.9
+        ],
+        [
+          55.5,
+          80.57,
+          19.8
+        ]
+      ],
+      "hardware": [
+        "4 x M3x25 SHCS (bolts shoulder mount through 40T gear into yaw carrier)",
+        "1 x 6 mm steel rod x 12 mm (shoulder rear stub)"
+      ],
+      "note": "Top-deck J2 shoulder servo saddle with Imperial K-2SO cheek louvers. Prints 100% flat on bed (2489 mm2 contact), no supports."
+    },
+    {
+      "name": "V14_shoulder_link",
+      "group": "shoulder",
+      "qty": 1,
+      "tris": 69086,
+      "watertight": true,
+      "vol_cm3": 175.7,
+      "solid_g": 223.1,
+      "est_print_g": 160.6,
+      "print_size_mm": [
+        59.1,
+        163.0,
+        58.6
+      ],
+      "local_bounds": [
+        [
+          -37.06,
+          -32.5,
+          -141.0
+        ],
+        [
+          22.0,
+          26.1,
+          22.0
+        ]
+      ],
+      "hardware": [
+        "2 x 696-2RS bearing 6x15x5 (shoulder & elbow rear cheeks)",
+        "8 x M3x6 SHCS (shoulder & elbow horns)"
+      ],
+      "note": "Curved Imperial K-2SO first arm link with dorsal grooves & panel lines. Prints flat on rear cheek, no supports."
+    },
+    {
+      "name": "V14_second_arm",
+      "group": "elbow",
+      "qty": 1,
+      "tris": 29980,
+      "watertight": true,
+      "vol_cm3": 212.5,
+      "solid_g": 269.9,
+      "est_print_g": 194.3,
+      "print_size_mm": [
+        190.3,
+        52.2,
+        46.7
+      ],
+      "local_bounds": [
+        [
+          -24.0,
+          -26.9,
+          -28.25
+        ],
+        [
+          166.3,
+          19.8,
+          24.0
+        ]
+      ],
+      "hardware": [
+        "1 x 6 mm steel rod x 12 mm (elbow rear stub)",
+        "1 x 6 mm steel rod x 12 mm (wrist tilt rear stub)"
+      ],
+      "note": "Curved Imperial K-2SO second arm with top-face I-beam web & snap cable clips (100% flat bottom face on bed), no supports."
+    },
+    {
+      "name": "V14_head_fork",
+      "group": "tilt",
+      "qty": 1,
+      "tris": 10746,
+      "watertight": true,
+      "vol_cm3": 55.8,
+      "solid_g": 70.8,
+      "est_print_g": 51.0,
+      "print_size_mm": [
+        52.0,
+        68.7,
+        91.0
+      ],
+      "local_bounds": [
+        [
+          -26.0,
+          -49.5,
+          -14.0
+        ],
+        [
+          26.0,
+          19.2,
+          77.0
+        ]
+      ],
+      "hardware": [
+        "1 x 696-2RS bearing 6x15x5 (wrist tilt rear cheek)",
+        "2 x 6805-2RS bearing 25x37x7 (head turn)",
+        "4 x M3x6 SHCS (wrist tilt horn)",
+        "2 x M3x8 SHCS (head servo side tabs)"
+      ],
+      "note": "Streamlined Imperial head fork with integrated rear servo retention arch. Prints upside-down on bearing ring, no supports."
+    },
+    {
+      "name": "V14_head_hub",
+      "group": "head_yaw",
+      "qty": 1,
+      "tris": 6840,
+      "watertight": true,
+      "vol_cm3": 13.9,
+      "solid_g": 17.6,
+      "est_print_g": 12.7,
+      "print_size_mm": [
+        35.2,
+        35.2,
+        28.0
+      ],
+      "local_bounds": [
+        [
+          -17.59,
+          -28.0,
+          -17.59
+        ],
+        [
+          17.59,
+          0.0,
+          17.59
+        ]
+      ],
+      "hardware": [
+        "4 x M3x10 SHCS (open-access into J5 head turn servo horn)",
+        "4 x M3 hex nuts (for bolting V14_roll_housing on top)"
+      ],
+      "note": "Fuses V11_head_hub + 3mm horn spacer into 1 open hub so the 4x M3 horn screws are wide open to install! Prints 100% flat, no supports."
+    },
+    {
+      "name": "V14_roll_housing",
+      "group": "head_yaw",
+      "qty": 1,
+      "tris": 12118,
+      "watertight": true,
+      "vol_cm3": 29.2,
+      "solid_g": 37.1,
+      "est_print_g": 26.7,
+      "print_size_mm": [
+        40.5,
+        48.0,
+        65.4
+      ],
+      "local_bounds": [
+        [
+          -19.5,
+          -93.4,
+          -24.0
+        ],
+        [
+          21.0,
+          -28.0,
+          24.0
+        ]
+      ],
+      "hardware": [
+        "4 x M3x12 SHCS (bolts outside flange to V14_head_hub)",
+        "2 x M3x8 SHCS (phone roll servo rear tabs)"
+      ],
+      "note": "Imperial K-2SO J6 roll servo pod + integrated rear retention tabs. Prints 100% flat on rear flange (1170 mm2 contact), no supports."
+    },
+    {
+      "name": "V14_imperial_magsafe_disc",
+      "group": "head_face",
+      "qty": 1,
+      "tris": 2264,
+      "watertight": true,
+      "vol_cm3": 39.1,
+      "solid_g": 49.6,
+      "est_print_g": 35.7,
+      "print_size_mm": [
+        68.0,
+        68.0,
+        21.6
+      ],
+      "local_bounds": [
+        [
+          -34.0,
+          -43.1,
+          -34.0
+        ],
+        [
+          34.0,
+          -21.5,
+          34.0
+        ]
+      ],
+      "hardware": [
+        "4 x M3x8 SHCS (direct to phone roll servo horn)",
+        "3 x M3x6 flat-point set screw + M3 nut (MagSafe puck rim lock)"
+      ],
+      "note": "Direct-drive 8-vane Imperial MagSafe bezel with 45-deg self-supporting conical rear pedestal. Prints flat on rear boss, no supports."
+    }
+  ]
+}

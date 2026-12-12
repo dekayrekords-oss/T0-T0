@@ -1,0 +1,159 @@
+<title>Toto V14 Neck — Imperial Streamlined Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#121518; --panel:#1a1e22; --ink:#e6e9ec; --muted:#98a2ab; --line:#2c3238; --accent:#e04f3e; --view:#171b20;
+  --f-display:"Chakra Petch","Segoe UI",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);padding-inline:16px;padding-block:16px;box-sizing:border-box;margin:0}
+.wrap{max-width:1280px;margin:0 auto;display:grid;gap:14px}
+header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 18px}
+h1{font-family:var(--f-display);font-weight:600;font-size:1.6rem;letter-spacing:.03em;margin:0;text-transform:uppercase}
+.sub{color:var(--muted);margin:0}
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px}
+@media (max-width:820px){.bench{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;background:var(--view);border:1px solid var(--line);border-radius:6px;min-height:420px;height:min(72vh,720px);overflow:hidden}
+.view canvas{display:block;width:100%;height:100%;touch-action:none}
+.status{position:absolute;left:12px;top:10px;font-family:var(--f-mono);font-size:12px;color:var(--muted)}
+.legend{position:absolute;left:10px;bottom:10px;right:10px;width:max-content;max-width:calc(100% - 20px);box-sizing:border-box;background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:6px 10px;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:11px;height:11px;border-radius:2px;display:inline-block;border:1px solid var(--line)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:14px;display:grid;gap:14px;align-content:start;min-width:0}
+.panel h2{font-family:var(--f-display);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:600}
+.joint{display:grid;grid-template-columns:1fr auto;gap:4px 8px;align-items:center}
+.joint label{font-size:.9rem}
+.joint output{font-family:var(--f-mono);font-size:.85rem;font-variant-numeric:tabular-nums;color:var(--accent)}
+.joint input{grid-column:1/-1;width:100%;accent-color:var(--accent)}
+.joint small{grid-column:1/-1;color:var(--muted);font-family:var(--f-mono);font-size:11px;margin-top:-4px}
+.poses{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+button{font:500 .85rem var(--f-body);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:4px;padding:8px 10px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.toggles{display:grid;gap:6px;font-size:.9rem}
+.toggles label{display:flex;gap:8px;align-items:center}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+.fact{border-top:2px solid var(--line);padding-top:8px}
+.fact b{display:block;font-family:var(--f-display);font-size:1.15rem;font-weight:600}
+.fact span{color:var(--muted);font-size:.85rem}
+.note{color:var(--muted);font-size:.8rem;margin:0;max-width:85ch}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Toto V14 Neck · Imperial Streamlined</h1>
+    <p class="sub">10 support-free K-2SO Imperial armor prints (down from 24 in V11 / 19 in V13). Monolithic yaw-shoulder turret, one-piece head-roll pod, direct-drive MagSafe emitter disc, and continuous Imperial louver/panel detailing.</p>
+  </header>
+  <div class="bench">
+    <div class="view" id="view"><div class="status" id="status">Loading V14 Imperial 3D model…</div>
+      <div class="legend">
+        <span><i style="background:#e8eaed"></i>Imperial Armor White (Base, Fork, MagSafe)</span>
+        <span><i style="background:#2d333b"></i>K-2SO Gunmetal (Turret, Links, Roll Pod)</span>
+        <span><i style="background:#141619"></i>Servos (6-axis)</span>
+        <span><i style="background:#c9a227"></i>Bearings</span>
+        <span><i style="background:#c3c8cd"></i>Axle &amp; Stubs</span>
+      </div>
+    </div>
+    <div class="panel">
+      <h2>6-Axis Joints</h2>
+      <div id="joints" style="display:grid;gap:12px"></div>
+      <h2>Preset Poses</h2>
+      <div class="poses" id="poses"></div>
+      <button id="play" aria-pressed="false">Play through poses</button>
+      <button id="home">Reset camera</button>
+      <div class="toggles">
+        <label><input type="checkbox" id="showBody" checked> Show robot body</label>
+        <label><input type="checkbox" id="onlyV9"> Fade robot body</label>
+        <label><input type="checkbox" id="showHw" checked> Show servos &amp; bearings</label>
+        <label><input type="checkbox" id="xray"> X-ray armor shells</label>
+      </div>
+    </div>
+  </div>
+  <div class="facts">
+    <div class="fact"><b>10 Prints Total</b><span>down from 24 (V11) &amp; 19 (V13); 100% support-free flat bed orientations</span></div>
+    <div class="fact"><b>Monolithic Turret</b><span>fuses yaw carrier + 40T helical gear + shoulder mount; eliminates 16 bolts/nuts</span></div>
+    <div class="fact"><b>Monolithic Roll Pod</b><span>fuses head hub + horn spacer + roll housing + retention tabs into 1 K-2SO pod</span></div>
+    <div class="fact"><b>Direct MagSafe Disc</b><span>eliminates bulky dovetail receiver block; pulls iPhone 11.5 mm closer to head axis</span></div>
+    <div class="fact"><b>Integrated Head Fork</b><span>fuses rear servo retention arch &amp; trims side ears (-9 mm narrower head)</span></div>
+    <div class="fact"><b>Self-Spacing Beam</b><span>integrates both 4 mm 608 bearing spacers directly onto the yaw hub beam</span></div>
+    <div class="fact"><b>Imperial K-2SO Style</b><span>0.8 mm recessed armor panels, cooling louver blocks, rivets &amp; snap cable clips</span></div>
+    <div class="fact"><b>0 Collisions</b><span>verified across all poses, roll 0°/90°, full -165°..+5° tilt sweep &amp; park</span></div>
+  </div>
+  <p class="note">V14 Imperial Streamlined CAD package. Mass past the elbow drops to ~849 g (-70 g vs V13, -187 g vs V11), reducing peak static shoulder load to ~33% of STS3250 stall. Park pose [0, 0, 25, 5, 0, 90] tucks 17.1 mm below the top plate.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="viewer_glb.js"></script>
+<script>
+const CHAIN={"fixed": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "links": [{"g": "yaw_fixed", "p": "fixed", "j": null, "C": [[1.0, 0.0, 0.0, -20.0], [0.0, 0.0, 1.0, 0.0], [0.0, -1.0, 0.0, -40.0], [0.0, 0.0, 0.0, 1.0]], "s": null}, {"g": "yaw", "p": "yaw_fixed", "j": 0, "C": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "s": -1}, {"g": "shoulder_fixed", "p": "yaw", "j": null, "C": [[1.0, 0.0, 0.0, 25.0], [0.0, 0.0, -1.0, 65.0], [0.0, 1.0, 0.0, -0.0], [0.0, 0.0, 0.0, 1.0]], "s": null}, {"g": "shoulder", "p": "shoulder_fixed", "j": 1, "C": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "s": -1}, {"g": "elbow_fixed", "p": "shoulder", "j": null, "C": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, -125.0], [0.0, 0.0, 0.0, 1.0]], "s": null}, {"g": "elbow", "p": "elbow_fixed", "j": 2, "C": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "s": -1}, {"g": "tilt_fixed", "p": "elbow", "j": null, "C": [[1.0, 0.0, 0.0, 150.0], [0.0, 1.0, 0.0, 17.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "s": null}, {"g": "tilt", "p": "tilt_fixed", "j": 3, "C": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "s": -1}, {"g": "head_yaw_fixed", "p": "tilt", "j": null, "C": [[1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 1.0, -20.2], [0.0, -1.0, 0.0, 58.0], [0.0, 0.0, 0.0, 1.0]], "s": null}, {"g": "head_yaw", "p": "head_yaw_fixed", "j": 4, "C": [[1.0, 0.0, 0.0, 0.0], [0.0, 1.0, 0.0, 0.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "s": 1}, {"g": "roll_fixed", "p": "head_yaw", "j": null, "C": [[0.0, 1.0, 0.0, 0.0], [1.0, 0.0, 0.0, -55.0], [0.0, 0.0, -1.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "s": null}, {"g": "phone_roll", "p": "roll_fixed", "j": 5, "C": [[1.0, 0, 0, 0], [0, 1.0, 0, 0], [0, 0, 1.0, 0], [0, 0, 0, 1.0]], "s": 1}, {"g": "head_face", "p": "phone_roll", "j": null, "C": [[0.0, 0.0, -1.0, 0.0], [0.0, -1.0, 0.0, 0.0], [-1.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]], "s": null}]};
+const JOINTS=[{n:'Base yaw',min:-15,max:15},{n:'Shoulder',min:0,max:140},{n:'Elbow',min:-25,max:55},{n:'Wrist tilt',min:-125,max:5},{n:'Head yaw',min:-45,max:45},{n:'Phone roll',min:-90,max:90}];
+const POSES={Extended:[0,0,0,0,0,0],Low:[0,0,55,-55,0,0],High:[0,140,-20,-120,0,0],Park:[0,0,25,5,0,90],'Tucked high':[0,140,-15,-125,0,0],Landscape:[0,60,30,-50,0,90]};
+const COLORS={v11:['#e8eaed',1],v10:['#2d333b',1],pod:['#8a5a44',1],servo:['#141619',1],bearing:['#c9a227',1],screw:['#3a4048',1],nut:['#c3c8cd',1],tube:['#c3c8cd',1],steel:['#c3c8cd',1],shell:['#7c838c',1],phone:['#1d2a44',1],robot:['#9ab8c2',.18],brass:['#b8863b',1]};
+let q=[0,60,30,-50,0,0];
+const view=document.getElementById('view'),statusEl=document.getElementById('status');
+const renderer=new THREE.WebGLRenderer({antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.outputEncoding=THREE.sRGBEncoding;view.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+scene.add(new THREE.HemisphereLight(0xffffff,0x445566,1.15));
+const sun=new THREE.DirectionalLight(0xffffff,1.65);sun.position.set(300,600,400);scene.add(sun);
+const fill=new THREE.DirectionalLight(0xbbccff,.65);fill.position.set(-400,200,-300);scene.add(fill);
+const cam=new THREE.PerspectiveCamera(30,1,1,5000);
+const controls=new THREE.OrbitControls(cam,renderer.domElement);controls.enableDamping=true;
+function homeView(){cam.position.set(520,70,780);controls.target.set(70,-95,0);controls.update();}homeView();
+const root=new THREE.Group();root.rotation.x=-Math.PI/2;scene.add(root);
+renderer.setClearColor('#171b20');
+const M4=a=>new THREE.Matrix4().set(...a.flat());
+function Ry(deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return new THREE.Matrix4().set(c,0,s,0, 0,1,0,0, -s,0,c,0, 0,0,0,1);}
+const LINKS=CHAIN.links.map(l=>({...l,Cm:M4(l.C)}));
+function frames(q){const F={fixed:M4(CHAIN.fixed),world:new THREE.Matrix4()};
+  for(const l of LINKS){let M=l.Cm.clone();if(l.j!==null)M=Ry(l.s*q[l.j]).multiply(M);F[l.g]=F[l.p].clone().multiply(M);}return F;}
+const meshes=[];
+function place(){const F=frames(q);for(const m of meshes){if(F[m.userData.grp]){m.matrix.copy(F[m.userData.grp]);m.matrixWorldNeedsUpdate=true;}}}
+function parseB64Glb(t){
+  const bin=atob(t.trim()),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+  new THREE.GLTFLoader().parse(buf.buffer,'',gltf=>{
+  gltf.scene.traverse(o=>{if(!o.isMesh)return;
+    const [grp,tag]=o.name.split('__');const [c,op]=COLORS[tag]||['#8a8f93',1];
+    o.geometry.computeVertexNormals();
+    o.material=new THREE.MeshStandardMaterial({color:c,metalness:(tag==='brass'||tag==='nut'||tag==='screw'||tag==='tube'||tag==='bearing')?.6:(tag==='v10')?.35:.15,roughness:.52,flatShading:tag!=='pod',transparent:op<1,opacity:op,depthWrite:op===1,side:THREE.DoubleSide});
+    o.userData={grp,tag,baseOp:op};o.matrixAutoUpdate=false;meshes.push(o);});
+  meshes.forEach(m=>{m.parent.remove(m);root.add(m)});
+  place();statusEl.textContent='';applyToggles();
+},loadFail);}
+if(window.VIEWER_GLB_B64){parseB64Glb(window.VIEWER_GLB_B64);}
+else{fetch('viewer_glb.txt').then(r=>{if(!r.ok)throw new Error(r.status);return r.text()}).then(parseB64Glb).catch(loadFail);}
+function loadFail(){statusEl.textContent='The 3D model could not load. Reload the page to try again.';}
+function resize(){const w=view.clientWidth,h=view.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.fov=w/h<1?Math.min(60,30/(w/h)*0.85):30;cam.updateProjectionMatrix();}
+new ResizeObserver(resize).observe(view);resize();
+const jEl=document.getElementById('joints');const inputs=[];
+JOINTS.forEach((j,i)=>{const d=document.createElement('div');d.className='joint';
+  d.innerHTML='<label for="j'+i+'">'+j.n+'</label><output id="o'+i+'"></output><input type="range" id="j'+i+'" min="'+j.min+'" max="'+j.max+'" step="1"><small>'+j.min+'° to '+j.max+'°</small>';
+  jEl.appendChild(d);const inp=d.querySelector('input');inp.value=q[i];inputs.push(inp);
+  inp.addEventListener('input',()=>{stopPlay();q[i]=+inp.value;sync();});});
+function sync(){inputs.forEach((inp,i)=>{inp.value=Math.round(q[i]);document.getElementById('o'+i).textContent=Math.round(q[i])+'°';});place();}
+sync();
+let anim=null;
+function goTo(target,ms=1200,done){const from=q.slice(),t0=performance.now();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(reduce)ms=1;
+  anim={step(now){const t=Math.min(1,(now-t0)/ms),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;q=from.map((v,i)=>v+(target[i]-v)*e);sync();if(t>=1){anim=null;done&&done();}}};}
+const pEl=document.getElementById('poses');
+Object.entries(POSES).forEach(([k,v])=>{const b=document.createElement('button');b.textContent=k;b.addEventListener('click',()=>{stopPlay();goTo(v);});pEl.appendChild(b);});
+const playBtn=document.getElementById('play');let playing=false,playIdx=0,playTimer=null;
+const order=['Extended','Low','Extended','Landscape','High','Park','Extended'];
+function nextPose(){if(!playing)return;const k=order[playIdx++%order.length];goTo(POSES[k],1800,()=>{playTimer=setTimeout(nextPose,600);});}
+function stopPlay(){playing=false;playBtn.setAttribute('aria-pressed','false');playBtn.textContent='Play through poses';clearTimeout(playTimer);anim=null;}
+playBtn.addEventListener('click',()=>{if(playing){stopPlay();return;}playing=true;playBtn.setAttribute('aria-pressed','true');playBtn.textContent='Stop';nextPose();});
+document.getElementById('home').addEventListener('click',homeView);
+const showBody=document.getElementById('showBody'),onlyV9=document.getElementById('onlyV9'),showHw=document.getElementById('showHw'),xray=document.getElementById('xray');
+const HW=new Set(['servo','bearing','screw','nut','tube']);
+function applyToggles(){for(const m of meshes){const t=m.userData.tag;
+  if(t==='robot'||t==='brass')m.visible=showBody.checked;
+  if(HW.has(t))m.visible=showHw.checked;
+  const fade=onlyV9.checked&&(t==='robot'||t==='brass');
+  const op=fade?.05:(xray.checked&&(t==='v11'||t==='v10'))?.32:m.userData.baseOp;m.material.opacity=op;m.material.transparent=op<1;m.material.depthWrite=op===1;}}
+[showBody,onlyV9,showHw,xray].forEach(e=>e.addEventListener('change',applyToggles));
+(function loop(now){requestAnimationFrame(loop);if(anim)anim.step(now||performance.now());controls.update();renderer.render(scene,cam);})();
+</script>

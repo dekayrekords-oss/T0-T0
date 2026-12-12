@@ -1,0 +1,127 @@
+{
+  "revision": "V11 FIT PROTOTYPE",
+  "units": "mm",
+  "unchanged_wedge": "/opt/development/Documents/ChatGPT/toto/output/imperial_wedge_v3_140p175mm/Imperial_Wedge_V3_140p175mm.stl",
+  "wedge_external_width": 140.175,
+  "body_width": 120.0,
+  "body_height": 42.0,
+  "guard_drop": 18.0,
+  "installed_offset_xyz": [
+    68.9375,
+    0.0,
+    100.6
+  ],
+  "roof_holes_xy": [
+    [
+      -30.638888582500005,
+      20.0
+    ],
+    [
+      -30.638888582500005,
+      60.0
+    ],
+    [
+      30.638888582500005,
+      20.0
+    ],
+    [
+      30.638888582500005,
+      60.0
+    ]
+  ],
+  "existing_square_hole": 6.0,
+  "nut_cap_stem": 5.6,
+  "roof_screw": "M3x8 countersunk, metal M3 nut",
+  "pcb_component_plane_z": 24.43,
+  "pcb_thickness_nominal": 1.57,
+  "pcb_mount_holes_xy": [
+    [
+      -46.0,
+      19.2
+    ],
+    [
+      46.0,
+      19.2
+    ],
+    [
+      -46.0,
+      77.2
+    ],
+    [
+      46.0,
+      77.2
+    ]
+  ],
+  "pcb_mount_hole_diameter": 2.75,
+  "pcb_mount_screw": "M2.5x35 DIN912 socket cap, head diameter <=4.5mm; 0.6mm insulating washer OD4.5mm max; captive metal M2.5 nut; existing 92x58 carrier holes",
+  "guard_screw": "M3x10 pan head with metal M3 nut",
+  "panel_screw": "M3x10 pan head with metal M3 nut",
+  "stock_plastic_base": "remove; retain the stock heatsink and fan",
+  "port_gap_per_side": 0.6,
+  "face_panel_thickness": 1.2,
+  "cooler_clearance_raw_xy": [
+    [
+      8.0,
+      13.0
+    ],
+    [
+      80.0,
+      65.0
+    ]
+  ],
+  "cooler_z_clearance": 35.86,
+  "cooler_height_basis": "Conservative full-kit maximum 34.77+1.09 applied above PCB; includes the removed base.",
+  "source_carrier": "https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/orin_nano/docs/jetson_orin_nano_devkit_carrier_board_specification_sp.pdf",
+  "source_usb_c": "https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/12401826.pdf",
+  "fit_status": "UNPRINTED. Inferred port heights and cooler XY require the supplied fit panel and physical checks.",
+  "ports": [
+    {
+      "ref": "J16",
+      "name": "DC",
+      "x0": -2.65,
+      "x1": 7.05,
+      "h": 10.9,
+      "basis": "height inferred from scaled NVIDIA front elevation"
+    },
+    {
+      "ref": "J8",
+      "name": "DisplayPort",
+      "x0": 9.669,
+      "x1": 27.851,
+      "h": 7.0,
+      "basis": "height inferred from scaled NVIDIA front elevation"
+    },
+    {
+      "ref": "J6",
+      "name": "USB_A_pair_1",
+      "x0": 30.525,
+      "x1": 46.675,
+      "h": 16.7,
+      "basis": "NVIDIA board maximum; package XY courtyard"
+    },
+    {
+      "ref": "J7",
+      "name": "USB_A_pair_2",
+      "x0": 47.525,
+      "x1": 63.675,
+      "h": 16.7,
+      "basis": "NVIDIA board maximum; package XY courtyard"
+    },
+    {
+      "ref": "J15",
+      "name": "Ethernet",
+      "x0": 64.873,
+      "x1": 81.027,
+      "h": 13.6,
+      "basis": "height inferred from scaled NVIDIA front elevation"
+    },
+    {
+      "ref": "J5",
+      "name": "USB_C",
+      "x0": 83.25,
+      "x1": 92.7,
+      "h": 3.28,
+      "basis": "Amphenol 12401826E412A manufacturer height; package XY courtyard"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Toto reactions</title>
+  <style>
+    :root { color-scheme: dark; font: 16px system-ui, sans-serif; background:#071416; color:#d8f5f0; }
+    body { max-width: 760px; margin:auto; padding:20px; }
+    h1 { color:#52e0ca; margin-bottom:4px; } .sub { color:#8dbbb5; }
+    .controls { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin:18px 0; }
+    select, button { background:#102629; border:1px solid #347e78; color:inherit; border-radius:7px; padding:9px 12px; }
+    button { cursor:pointer; } button:hover { border-color:#52e0ca; }
+    .card { border:1px solid #285b58; border-radius:12px; padding:16px; background:#0b1d20; }
+    .previews { display:flex; gap:20px; flex-wrap:wrap; } figure { margin:0 0 14px; }
+    canvas { width:240px; height:240px; display:block; border-radius:9px; background:#122d30; }
+    figcaption { font-size:.88rem; color:#8dbbb5; margin-top:6px; }
+    .meta { color:#abd5ce; } .note { font-size:.88rem; color:#8dbbb5; margin-top:18px; }
+    label { user-select:none; } input { accent-color:#52e0ca; }
+  </style>
+</head>
+<body>
+  <h1>Toto reactions</h1><div class="sub">Claude’s original body-eye animations · offline, quiet previews.</div>
+  <div class="controls">
+    <label>Family <select id="family"><option value="">All families</option></select></label>
+    <label>Reaction <select id="reaction"></select></label>
+    <label><input id="quiet" type="checkbox" checked> Quiet mode</label>
+    <button id="play" type="button">Replay reaction</button>
+  </div>
+  <main class="card" aria-live="polite">
+    <div class="previews">
+      <figure><canvas id="face" aria-label="Claude's original eye animation" width="240" height="240"></canvas><figcaption>Claude’s eye animation · original artwork</figcaption></figure>
+      <figure><canvas id="body" aria-label="Model-only head gesture" width="240" height="240"></canvas><figcaption>Head gesture model · NOT hardware</figcaption></figure>
+    </div>
+    <div id="details" class="meta"></div>
+    <div id="status" class="note" role="status"></div>
+  </main>
+  <p class="note">300 reaction/sound/gesture combinations, using Claude’s existing eye animations—not 300 new drawings. Uncheck Quiet mode and tap Replay to hear one Binary sound. No autoplay audio.</p>
+  <p class="note">Body disclaimer: <code>body_gesture.model_space_only: true</code>; <code>body_gesture.motion_enabled: false</code>. This gallery does not activate hardware. Angles are uncalibrated preview coordinates, not physical travel limits.</p>
+  <script src="catalog.js"></script>
+  <script src="gallery.js"></script>
+</body>
+</html>

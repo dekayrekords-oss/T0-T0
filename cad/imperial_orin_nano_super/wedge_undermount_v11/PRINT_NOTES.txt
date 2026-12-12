@@ -1,0 +1,112 @@
+JETSON ORIN NANO SUPER / IMPERIAL WEDGE V11 — FIT PROTOTYPE
+All dimensions are millimetres. This package does not change the existing wedge.
+
+START WITH THE TWO SMALL FIT CHECKS
+1. Print 03_IO_Fit_Panel and try it against the bare developer kit, upside down.
+   The small DC opening is at the left when viewing the installed I/O from outside.
+   Check every actual cable plug seats fully; a connector shell fitting does not
+   establish cable-overmold clearance. The panel is intentionally replaceable.
+2. Print 05_Four_Hole_Fit_Coupon and ONE 04_Square_Hole_Nut_Cap. Check the cap's
+   5.6mm square stem slides into the existing wedge's 6mm square holes, and verify
+   the coupon's complete four-hole pattern against the wedge before the full print.
+
+WHAT TO PRINT
+01_Main_Box x1
+02_Fan_Shroud_Retainer x1
+03_IO_Fit_Panel x1
+04_Square_Hole_Nut_Cap x4
+05_Four_Hole_Fit_Coupon x1 for testing, not part of the assembled enclosure.
+06_Small_Insulating_Washer x4 (or insulating washers <=4.5mm OD, 0.6mm thick).
+
+The STL_Print_Oriented folder contains already-oriented files with their lowest
+surface at Z=0. Full_Plate_Fit_Prototype.3mf contains these parts and all four caps
+on a generic 256x256mm layout. It has no printer, filament or slicing profile.
+Select your actual machine and inspect the slice. Rearrange for a smaller bed.
+
+PRINTING
+Use a material suitable for an enclosure near a warm heatsink, such as PETG/ASA.
+Starting prototype settings: 0.20mm layers, four walls, 30-40% infill.
+Main box: roof flat on the bed; open underside upwards.
+Retainer/shroud: grille flat on the bed. SUPPORTS ARE REQUIRED beneath the
+overhanging outer tray and the four underside bolt collars. Keep the duct, grille
+slots, nut pockets and bores clear; remove all support debris before installation.
+Panel: flat on its outward face. Caps: large flange face on the bed.
+The STLs have no supports baked in. These are not pre-sliced toolpaths.
+
+HARDWARE (METAL SCREWS AND NUTS, NOT PRINTED)
+4 x M3x8, 90-degree countersunk screws, head diameter <=6.0mm, for the wedge roof.
+4 x M3x10 pan-head screws for the bottom retainer (12mm also fits if needed).
+4 x M3x10 pan-head screws for the I/O panel.
+12 x M3 hex nuts, nominal 5.5mm across flats and 2.4mm thick.
+4 x M2.5x35 DIN912/ISO4762 socket-cap screws, head diameter <=4.5mm, for the PCB.
+4 x M2.5 hex nuts, nominal 5.0mm across flats and 2.0mm thick.
+4 x insulating washers above the PCB, <=4.5mm OD and 0.6mm thick (included STL).
+Do not substitute larger washers or pan heads: the left front hole is close to
+the underside M.2 connector. Check actual washer/head diameter before assembly.
+Inspect the printed nut pockets before use; do not force a poorly fitting nut.
+
+ASSEMBLY
+1. Power off and unplug the developer kit. Remove only its factory plastic base.
+   Keep the original heatsink, fan, module fasteners and fan cable in place.
+2. Fit the four M3 nuts into the top caps. Place the main box under the wedge roof.
+   Insert each cap from above the wedge, square stem down; insert each M3x8 screw
+   from inside the box roof upwards. The screw heads recess inside the box.
+   The caps' flange undersides rest on top of the wedge. Tighten gently by hand.
+3. Load the main box's bottom-mount and I/O-panel M3 nuts before the electronics.
+4. Slide four M2.5 nuts sideways into the retainer's underside collar pockets.
+   Put the Jetson on the four slim posts, cooler and fan DOWN, NVMe/backside UP.
+   Use the existing OUTER 92x58mm carrier-hole pattern (raw X=0/92, Y=0/58),
+   rather than the inner 86mm pattern. There are six existing carrier holes;
+   this design uses four. Do not drill the board.
+   Fit the small insulating washers and M2.5x35 socket-cap screws from the backside through the board
+   and posts into the captive nuts. Snug gently; do not bend the PCB.
+   The underside collars shield the projecting screw ends.
+5. Lift the retainer/Jetson assembly straight up into the main box from below.
+   The ports point toward the wedge's OPEN BACK. Attach with four M3x10 screws.
+6. Place the tested I/O panel around the ports from outside and attach its four
+   M3x10 screws. Confirm every plug seats fully and the fan spins freely.
+
+GEOMETRY AND EVIDENCE
+Structural box width 120mm, maximum width with relief 121.6mm. Main roof-to-tray
+height 42mm; the guard extends 18mm below the tray datum. The installed assembly
+offset is X=68.9375, Y=0, Z=100.6 relative to the unchanged wedge model.
+The 61.27778x40mm four-hole roof pattern matches the existing square holes.
+The PCB is held on its existing 2.75mm holes, component face down.
+Grille slots provide about 79% projected open area within the opening; this is
+geometric area, NOT a measured airflow or thermal-performance result.
+
+NVIDIA's official PCB dimensions, drill/placement data and mechanical figures
+were used. The I/O X bounds are A04 Allegro component courtyards rather than
+supplier mating-face dimensions. DC, DisplayPort and Ethernet heights are
+estimated from the scaled NVIDIA front elevation. USB-A uses NVIDIA's 16.70mm
+maximum above the PCB. USB-C height 3.28mm is published by Amphenol for the exact
+12401826E412A part. Openings add 0.6mm per side and wider entrance relief; close
+openings merge to avoid fragile slivers. Do not describe the panel as exact-fit.
+
+The cooler keepout uses padded diagram-derived XY bounds and the FULL kit's
+35.86mm maximum height above the PCB, although its plastic base is removed.
+That leaves 4.57mm below this conservative height limit before the grille.
+It is a clearance envelope, not a downloaded manufacturer 3D cooler assembly.
+
+The CAD checks include every part's CAD validity, watertight connected meshes,
+the actual decorated wedge, four installed top caps, PCB at maximum thickness,
+602 component courtyards, the retainer posts, and straight-up board insertion
+into the main shell. These checks do not establish physical fit, screw torque,
+vibration strength, cable clearance, printer tolerances or cooling performance.
+No physical print, slicer-support validation, load test or thermal test was done.
+Check fan clearance and temperatures under a representative workload after fitting.
+Tall add-on SSD heatsinks or other accessories need their own clearance check.
+
+EDITABLE FILES
+STEP_Editable contains the individual solid parts and the assembled reference.
+Source/build.py is parametric CadQuery source; it includes the source dimensions,
+validation and a copy of the unchanged wedge reference and extracted courtyards.
+The source regenerates assembly-coordinate meshes; use the print-oriented STLs
+or the supplied 3MF in your slicer.
+
+Sources:
+https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/orin_nano/docs/jetson_orin_nano_devkit_carrier_board_specification_sp.pdf
+https://developer.nvidia.com/downloads/assets/embedded/secure/jetson/orin_nano/docs/jetson_orin_nano_devkit_carrier_board_reference_design_files_a04_20230320.zip
+https://www.amphenol-cs.com/product/12401826e412a.html
+https://cdn.amphenol-cs.com/media/wysiwyg/files/drawing/12401826.pdf
+https://www.aspenfasteners.com/content/2D_PDF/product88/ME489-25045X35.PDF

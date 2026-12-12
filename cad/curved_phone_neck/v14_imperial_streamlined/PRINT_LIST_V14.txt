@@ -1,0 +1,35 @@
+EARLIER 10-PART DESIGN — The exported 13-part set has different yaw and head bearings. Use the root V14_BOM.csv and source/parts_v14.json for the included meshes. Do not combine the parts lists.
+
+================================================================================
+TOTO V14 IMPERIAL STREAMLINED — 3D PRINT MANIFEST & SLICER GUIDE
+================================================================================
+Total Printed Parts: 10 (reduced from 24 in V11 / 19 in V13)
+Total Estimated Filament (PETG / ASA / PLA-CF): ~842 g
+Support Material Required: NONE (all 10 STLs in print/ are pre-oriented on Z=0.0)
+
+RECOMMENDED SLICER SETTINGS (Bambu Studio / OrcaSlicer / PrusaSlicer):
+- Material: Matte Charcoal / Gunmetal PETG-CF, ASA, or Tough PLA (Imperial K-2SO finish)
+- Layer Height: 0.20 mm (0.16 mm recommended for V14_yaw_pinion_20T and V14_yaw_shoulder_turret gear teeth)
+- Wall Loops / Perimeters: 4 walls (5 walls for V14_yaw_shoulder_turret, V14_shoulder_link, V14_second_arm)
+- Top / Bottom Shell Layers: 5 layers
+- Infill: 25% Gyroid (35% Gyroid on V14_yaw_shoulder_turret and V14_yaw_hub_beam)
+- Supports: OFF (Disabled — all overhangs and bridges are self-supporting)
+
+--------------------------------------------------------------------------------
+PART-BY-PART PRINT TABLE (print/*.stl)
+--------------------------------------------------------------------------------
+#  File Name                            Kinematic Group  Dimensions (X x Y x Z mm)     Est. Mass  Replaces (V11 / V13 Parts)
+--------------------------------------------------------------------------------
+1. V14_base_frame_print.stl             yaw_fixed        149.0 x 100.0 x 116.6 mm       ~160.8 g  V13_base_frame (adds Imperial hangar armor, louvers & rivets)
+2. V14_platform_backer_print.stl        fixed             90.0 x 100.0 x   3.0 mm        ~23.1 g  V11_platform_backer (adds Imperial dorsal louvers)
+3. V14_yaw_hub_beam_print.stl           yaw_fixed         60.8 x  37.2 x  24.0 mm        ~28.2 g  V11_yaw_hub_beam + 2x V11_yaw_axle_spacer (3 parts -> 1)
+4. V14_yaw_pinion_20T_print.stl         yaw_fixed         33.0 x  33.0 x  12.0 mm         ~8.7 g  V11_yaw_pinion_20T (adds Imperial recessed ring)
+5. V14_yaw_shoulder_turret_print.stl    yaw               90.5 x 109.1 x  63.0 mm       ~155.1 g  V11_yaw_carrier + V11_yaw_gear_40T + V11_shoulder_mount (3 parts -> 1)
+6. V14_shoulder_link_print.stl          shoulder          59.1 x 163.0 x  58.6 mm       ~160.6 g  V13_shoulder_link (adds K-2SO spine grooves & armor panels)
+7. V14_second_arm_print.stl             elbow            190.3 x  52.2 x  46.7 mm       ~194.3 g  V13_second_arm (adds I-beam web, louvers & 2x snap cable clips)
+8. V14_head_fork_print.stl              tilt              52.0 x  68.7 x  91.0 mm        ~51.2 g  V13_head_fork + V13_head_strap (2 parts -> 1, -9 mm narrower)
+9. V14_head_roll_pod_print.stl          head_yaw          48.0 x  93.4 x  40.5 mm        ~39.1 g  V11_head_hub + V11_head_horn_disc + V11_roll_housing + V11_roll_strap (4 parts -> 1)
+10. V14_imperial_magsafe_disc_print.stl head_face         68.6 x  62.9 x  21.6 mm        ~21.1 g  V11_roll_receiver + V11_magsafe_mount (2 parts -> 1, -7.5 mm closer)
+--------------------------------------------------------------------------------
+TOTAL: 10 Printed Parts                                                                 ~842.2 g
+================================================================================

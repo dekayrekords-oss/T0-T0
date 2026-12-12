@@ -1,0 +1,9 @@
+plugins { id 'com.android.application' }
+
+android { namespace 'com.toto.companion'; compileSdk 36
+    defaultConfig { applicationId 'com.toto.companion'; minSdk 26; targetSdk 36; versionCode 7; versionName '0.6.0'; testInstrumentationRunner 'com.toto.companion.RenderChecks' }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    testOptions { unitTests.returnDefaultValues = true }
+    sourceSets { test.resources.srcDir 'src/main/assets' }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }

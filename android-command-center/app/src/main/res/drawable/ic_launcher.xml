@@ -1,0 +1,40 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#0B1824"
+        android:pathData="M0,0h108v108h-108z" />
+    <!-- Outer LiDAR radar ring -->
+    <path
+        android:fillColor="#132A3C"
+        android:strokeColor="#34D399"
+        android:strokeWidth="2.5"
+        android:pathData="M54,14A40,40 0 1,1 53.9,14Z" />
+    <!-- Kinect camera head -->
+    <path
+        android:fillColor="#1E293B"
+        android:strokeColor="#6EE7BE"
+        android:strokeWidth="2"
+        android:pathData="M28,26h52v14h-52z" />
+    <!-- Body-Eye LCD screen -->
+    <path
+        android:fillColor="#07111A"
+        android:strokeColor="#38BDF8"
+        android:strokeWidth="2"
+        android:pathData="M30,45h48v28h-48z" />
+    <!-- Glowing Left & Right Eyes -->
+    <path
+        android:fillColor="#6EE7BE"
+        android:pathData="M44,59A6,6 0 1,1 43.9,59Z" />
+    <path
+        android:fillColor="#6EE7BE"
+        android:pathData="M64,59A6,6 0 1,1 63.9,59Z" />
+    <!-- Roomba Base -->
+    <path
+        android:fillColor="#334155"
+        android:strokeColor="#6EE7BE"
+        android:strokeWidth="2"
+        android:pathData="M24,78h60v12h-60z" />
+</vector>

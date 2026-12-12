@@ -1,0 +1,127 @@
+{
+  "tray_size_xy_mm": [
+    147.65,
+    172
+  ],
+  "base_thickness_mm": 3.6,
+  "foot_height_mm": 4.0,
+  "rim_height_mm": 4.0,
+  "rim_width_mm": 3.0,
+  "pcb_standoff_height_mm": 6.0,
+  "f3_center_xy_mm": [
+    0.0,
+    -58.0
+  ],
+  "f3_hole_pitch_mm": 30.5,
+  "f3_hole_diameter_mm": 3.4,
+  "monitor_center_xy_mm": [
+    0.0,
+    58.0
+  ],
+  "monitor_nominal_outline_mm": [
+    38.0,
+    33.0
+  ],
+  "monitor_nominal_mounts_relative_to_board_mm": [
+    [
+      -16.0,
+      13.0
+    ],
+    [
+      -16.0,
+      -5.5
+    ],
+    [
+      16.0,
+      -5.5
+    ]
+  ],
+  "monitor_slot_width_mm": 4.4,
+  "monitor_slot_length_mm": 27.4,
+  "monitor_slot_center_y_mm": 3.5,
+  "monitor_bolt_diameter_mm": 2.4,
+  "platform_mount_centers_xy_mm": [
+    [
+      -26,
+      -77
+    ],
+    [
+      -26,
+      77
+    ],
+    [
+      26,
+      -77
+    ],
+    [
+      26,
+      77
+    ]
+  ],
+  "platform_mount_slot_mm": [
+    10.0,
+    3.4
+  ],
+  "proposed_robot_placement_xy_mm": [
+    35.0,
+    0.0
+  ],
+  "reference_board_and_connector_envelope_height_mm": 12.0,
+  "f3_source": "https://shop.seriouslypro.com/sp-racing-f3-osd-pdb (30.5 mm stacking pattern compatible with F3 Acro/Deluxe); original F3 manual https://flymod.net/download/manual_sp_pro_racing_f3",
+  "monitor_source": "User photos 1076\u20131078. Board marked HW-903B; outline and hole locations are approximate because digital caliper values are unreadable. Three mounting holes appear in the photographs.",
+  "platform_mount_status": "New mounting positions, NOT a verified match to existing platform holes.",
+  "fit_status": "CAD-checked fit prototype. Center pole diameter is unmeasured; 40 mm notch is provisional. Check actual pole/collar and post locations with placement outline.",
+  "regulator_center_xy_mm": [
+    55,
+    0
+  ],
+  "regulator_nominal_outline_mm": [
+    66.0,
+    40.0
+  ],
+  "regulator_nominal_hole_pitch_mm": [
+    50.8,
+    29.28
+  ],
+  "regulator_slot_xy_mm": [
+    6.4,
+    12.4
+  ],
+  "regulator_bolt_diameter_mm": 3.4,
+  "regulator_spacer_height_mm": 8.0,
+  "regulator_component_envelope_height_mm": 22.0,
+  "regulator_source": "Exact HW-319-V6.0.1 enclosure drawing by OX, 2024-07-16: https://blog.ooxx.dk/wp-content/uploads/2024/07/Case-for-HW-319-V6.0.1.pdf . Four internal PCB supports are dimensioned 50.8 x 29.28 mm center-to-center; external case fixing holes are a DIFFERENT pattern. Independent author design, not factory PCB drawing.",
+  "regulator_fit_status": "Drawing-based adjustable M3 mount. Conservative 66 x 40 mm board envelope is retained; actual PCB overall size/height is not factory-verified. Test coupon against the actual board.",
+  "shell_inner_radius_mm": 146.65,
+  "shell_radial_clearance_mm": 2.0,
+  "tray_rear_robot_x_mm": -3.0,
+  "tray_half_width_y_mm": 86,
+  "estimated_post_centers_robot_xy_mm": [
+    [
+      -78,
+      -76
+    ],
+    [
+      -78,
+      76
+    ],
+    [
+      78,
+      -76
+    ],
+    [
+      78,
+      76
+    ]
+  ],
+  "estimated_post_diameter_mm": 6.0,
+  "post_relief_radius_mm": 10.0,
+  "post_relief_status": "Post centers and 6 mm diameter are estimated from the saved robot reference. Relief is 20 mm wide, nominal 7 mm radial gap to the post. Print the placement outline first.",
+  "center_pole_robot_xy_mm": [
+    0,
+    0
+  ],
+  "center_pole_opening_diameter_mm": 40.0,
+  "center_pole_reference_diameter_mm": 36.0,
+  "center_pole_status": "User confirms a pole at robot center through the tray tier. Diameter unknown: provisional 40 mm open notch accommodates up to 36 mm outside diameter with 2 mm radial clearance. Include collar/nut size and verify placement outline."
+}

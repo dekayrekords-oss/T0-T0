@@ -1,0 +1,11 @@
+/* 3D room view of the SLAM map (map_3d.js, 2.9.0). */
+.map3d-box { margin-bottom: 8px; }
+.map3d-controls { margin-bottom: 6px; }
+.map3d-stage {
+  position: relative; width: 100%; aspect-ratio: 4 / 3;
+  background: #07111a; border: 1px solid var(--border); border-radius: 11px; overflow: hidden;
+}
+.map3d-gl, .map3d-hud { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.map3d-hud { touch-action: none; cursor: grab; }
+.map3d-note { margin: 6px 2px 0; font-size: 11.5px; line-height: 1.35; color: #7893a5; }
+#map-3d-toggle.active { background: rgba(110, 231, 190, 0.16); border-color: #2f6c5a; color: #a7f3d0; }

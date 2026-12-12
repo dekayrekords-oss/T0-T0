@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toto Binary Preview</title>
+<style>
+:root{--bg:#f4f6f8;--panel:#ffffff;--ink:#16202a;--muted:#5b6876;--line:#d9e0e7;--accent:#0e8f8a;--accent-soft:#d8f3f1;--screen:#0d1b24;--eye:#65f4ef;--warn:#9a5b00;--warn-soft:#fff1d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1117;--panel:#121b23;--ink:#e6edf3;--muted:#93a1ae;--line:#24323e;--accent:#65f4ef;--accent-soft:#103a3a;--screen:#04090d;--eye:#65f4ef;--warn:#ffd07d;--warn-soft:#3a2c10}}
+:root[data-theme="dark"]{--bg:#0b1117;--panel:#121b23;--ink:#e6edf3;--muted:#93a1ae;--line:#24323e;--accent:#65f4ef;--accent-soft:#103a3a;--screen:#04090d;--eye:#65f4ef;--warn:#ffd07d;--warn-soft:#3a2c10}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+header{padding:20px 16px 8px;max-width:1100px;margin:auto}
+h1{margin:0 0 4px;font-size:22px}
+.sub{color:var(--muted);margin:0}
+nav{display:flex;gap:8px;max-width:1100px;margin:12px auto 0;padding:0 16px}
+nav button,.chip{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--accent);color:var(--bg);border-color:var(--accent)}
+main{max-width:1100px;margin:auto;padding:12px 16px 40px}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px}
+.controls label{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:13px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+input[type=search]{flex:1;min-width:160px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.word{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.word:hover,.word:focus-visible{border-color:var(--accent);outline:none}
+.word b{display:block;font-size:15px}
+.word code{font-size:11.5px;color:var(--muted);word-break:break-word}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-right:4px}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.phrase{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:34px}
+.phrase .chip{padding:4px 10px;font-size:13px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;grid-template-columns:96px 1fr;gap:12px}
+.feat h3{margin:0;font-size:15px}
+.feat p{margin:4px 0;font-size:13px;color:var(--muted)}
+.feat .play{margin-top:6px}
+button.play{border:0;background:var(--accent);color:var(--bg);border-radius:8px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.bot{width:96px;display:flex;flex-direction:column;align-items:center}
+.head{width:84px;height:60px;border-radius:16px;background:var(--screen);display:flex;justify-content:center;align-items:center;gap:12px;transform-origin:50% 90%}
+.eye{width:16px;height:22px;border-radius:9px;background:var(--eye);box-shadow:0 0 8px var(--eye)}
+.base{width:60px;height:14px;border-radius:7px;background:var(--line);margin-top:6px}
+.note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+.count{color:var(--muted);font-size:13px}
+/* face animations */
+.f-blink .eye{animation:blink 2.4s infinite}
+.f-wide .eye{height:28px;width:20px}
+.f-squint .eye{height:7px;border-radius:4px}
+.f-wink .eye:last-child{animation:wink 1.6s infinite}
+.f-hearts .eye{border-radius:50% 50% 10% 10%;background:#ff8fb8;box-shadow:0 0 8px #ff8fb8;animation:pulse 1s infinite}
+.f-sparkle .eye{animation:sparkle 1.2s infinite}
+.f-droop .eye{height:12px;border-radius:2px 2px 9px 9px;transform:translateY(5px)}
+.f-look_left .eye{transform:translateX(-7px)}
+.f-look_right .eye{transform:translateX(7px)}
+.f-look_up .eye{transform:translateY(-8px)}
+.f-look_down .eye{transform:translateY(8px)}
+.f-bounce .eye{animation:bounce .6s infinite}
+.f-spin .eye{border-radius:50%;width:18px;height:18px;border:4px dotted var(--eye);background:none;animation:spin 1s linear infinite}
+.f-glitch .eye{animation:glitch .5s steps(2) infinite}
+.f-scan .eye{animation:scan 1.4s ease-in-out infinite}
+.f-pulse .eye{animation:pulse 1.2s infinite}
+.f-peek .eye:first-child{opacity:.15}
+.f-roll .eye{animation:roll 1.6s infinite}
+.f-shimmer .eye{animation:shimmer 1.6s infinite}
+.f-sleepy .eye{height:4px;animation:pulse 3s infinite}
+.f-question .eye:first-child{height:12px}
+.f-tear .eye{height:12px;border-radius:9px 9px 2px 2px}
+.f-tear .eye:first-child{box-shadow:0 0 8px var(--eye),0 14px 0 -5px #8bcfff}
+.f-star .eye{clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);width:22px;height:22px;border-radius:0;background:#ffd07d;animation:pulse 1s infinite}
+.f-flat .eye{height:5px;border-radius:2px}
+.f-happy_arc .eye{height:12px;border-radius:12px 12px 0 0}
+.f-focus .eye{width:12px;height:16px}
+/* head motions */
+.h-nod .head{animation:nod 1.2s infinite}
+.h-double_nod .head{animation:nod .6s infinite}
+.h-shake .head{animation:shake .9s infinite}
+.h-tilt_left .head{transform:rotate(-10deg)}
+.h-tilt_right .head{transform:rotate(10deg)}
+.h-perk .head{animation:perk 1.4s infinite}
+.h-dip .head{transform:translateY(5px) rotate(0)}
+.h-look_around .head,.h-slow_scan .head{animation:shake 2.6s ease-in-out infinite}
+.h-sway .head{animation:sway 2s ease-in-out infinite}
+.h-bob .head{animation:bounce .5s infinite}
+.h-track .head{animation:sway 1.4s ease-in-out infinite}
+.h-peek .head{transform:translateX(-8px) rotate(-6deg)}
+.h-turn_away .head{transform:scaleX(.8) rotate(6deg)}
+.h-settle .head{animation:settle 3s infinite}
+.h-flourish .head{animation:flourish 1.4s infinite}
+.h-shiver .head{animation:glitch .25s infinite}
+.h-look_up .head{transform:translateY(-4px) rotate(-3deg)}
+.h-look_down .head{transform:translateY(5px)}
+/* chassis */
+.c-wiggle .base{animation:shake .5s infinite}
+.c-spin_small .base,.c-spin_full .base,.c-circle .base{animation:squash 1s infinite}
+.c-approach .base,.c-follow .base{animation:approach 1.6s infinite}
+.c-back_up .base,.c-retreat_dock .base{animation:retreat 1.6s infinite}
+.c-rock .base,.c-shuffle .base{animation:sway 1s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes wink{0%,70%,100%{transform:scaleY(1)}80%{transform:scaleY(.1)}}
+@keyframes pulse{50%{opacity:.55}}
+@keyframes sparkle{50%{filter:brightness(1.8);transform:scale(1.15)}}
+@keyframes bounce{50%{transform:translateY(-5px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes glitch{0%{transform:translateX(-2px)}50%{transform:translateX(2px)}}
+@keyframes scan{0%,100%{transform:translateX(-8px)}50%{transform:translateX(8px)}}
+@keyframes roll{0%{transform:translate(0,0)}25%{transform:translate(6px,-6px)}50%{transform:translate(0,-9px)}75%{transform:translate(-6px,-6px)}}
+@keyframes shimmer{0%,100%{filter:hue-rotate(0)}50%{filter:hue-rotate(160deg)}}
+@keyframes nod{50%{transform:rotateX(25deg) translateY(4px)}}
+@keyframes shake{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+@keyframes perk{40%{transform:translateY(-7px)}}
+@keyframes sway{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes settle{50%{transform:translateY(3px)}}
+@keyframes flourish{30%{transform:rotate(-10deg)}60%{transform:rotate(10deg) translateY(-4px)}}
+@keyframes squash{50%{transform:scaleX(.4)}}
+@keyframes approach{50%{transform:scale(1.25)}}
+@keyframes retreat{50%{transform:scale(.75)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Toto: Binary language and personality</h1>
+  <p class="sub">300 Binary words, 17 emotional voices, 300 personality features. Preview only: nothing here moves Toto or plays on his speaker.</p>
+</header>
+<nav role="tablist">
+  <button role="tab" aria-selected="true" data-tab="words">Binary dictionary</button>
+  <button role="tab" aria-selected="false" data-tab="features">Personality features</button>
+</nav>
+<main>
+<section id="words">
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search English meaning…" aria-label="Search words">
+    <label>Field <select id="field"><option value="">All</option></select></label>
+    <label>Emotion <select id="emotion"></select></label>
+    <label>Intensity <input type="range" id="intensity" min="0" max="1" step="0.1" value="1"></label>
+    <label><input type="checkbox" id="question"> Ask as question</label>
+  </div>
+  <div class="controls">
+    <span class="count">Phrase:</span>
+    <div class="phrase" id="phrase"><span class="count">Shift-click words to build a phrase</span></div>
+    <button class="play" id="playPhrase">Play phrase</button>
+    <button class="chip" id="clearPhrase">Clear</button>
+  </div>
+  <p class="count" id="wcount"></p>
+  <div class="grid" id="wgrid"></div>
+</section>
+<section id="features" hidden>
+  <div class="controls">
+    <input type="search" id="fq" placeholder="Search features…" aria-label="Search features">
+    <label>Category <select id="cat"><option value="">All</option></select></label>
+    <label><input type="checkbox" id="movesOnly"> Only ones that drive the wheels</label>
+  </div>
+  <p class="count" id="fcount"></p>
+  <div class="fgrid" id="fgrid"></div>
+</section>
+<p class="note">Sounds are boosted for the preview. On Toto they stay under the 0.08 PCM ceiling. Head motions need the expression neck, which isn't installed yet. Wheel motions need Antigravity's sign-off.</p>
+</main>
+<script>
+/*ENGINE*/
+</script>
+<script>
+const DATA=/*DATA*/;
+const engine=TotoBinary.create(DATA);
+const $=id=>document.getElementById(id);
+let ctx=null, phrase=[];
+function play(ids,emotion,intensity,question){
+  ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();
+  const s=engine.render(ids,emotion,intensity,question);
+  const buf=ctx.createBuffer(1,s.length,engine.RATE); buf.copyToChannel(s,0);
+  const src=ctx.createBufferSource(), g=ctx.createGain(); g.gain.value=6;
+  src.buffer=buf; src.connect(g).connect(ctx.destination); src.start();
+}
+const emo=()=>$('emotion').value, inten=()=>+$('intensity').value, q=()=>$('question').checked;
+Object.keys(DATA.emotions).forEach(e=>$('emotion').add(new Option(e,e)));
+DATA.fields.forEach(f=>$('field').add(new Option(f.meaning,f.id)));
+function el(tag,props,...kids){const n=Object.assign(document.createElement(tag),props);kids.forEach(k=>n.append(k));return n;}
+function drawWords(){
+  const term=$('q').value.toLowerCase(), field=$('field').value;
+  const list=DATA.words.filter(w=>(!field||w.field===field)&&(!term||w.english.includes(term)));
+  $('wcount').textContent=list.length+' words. Click to hear one, shift-click to add it to the phrase.';
+  $('wgrid').replaceChildren(...list.map(w=>{
+    const b=el('button',{className:'word',type:'button'},el('b',{textContent:w.english}),el('span',{className:'tag',textContent:w.field}),el('br'),el('code',{textContent:w.sounds}));
+    b.onclick=e=>{if(e.shiftKey){addPhrase(w.id);}else play([w.id],emo(),inten(),q());};
+    return b;}));
+}
+function addPhrase(id){if(phrase.length>=8)return;phrase.push(id);drawPhrase();}
+function drawPhrase(){
+  $('phrase').replaceChildren(...(phrase.length?phrase.map((id,i)=>{const c=el('button',{className:'chip',type:'button',textContent:id.replace(/_/g,' ')+' ×'});c.onclick=()=>{phrase.splice(i,1);drawPhrase();};return c;}):[el('span',{className:'count',textContent:'Shift-click words to build a phrase'})]));
+}
+$('playPhrase').onclick=()=>phrase.length&&play(phrase,emo(),inten(),q());
+$('clearPhrase').onclick=()=>{phrase=[];drawPhrase();};
+['q','field'].forEach(id=>$(id).addEventListener('input',drawWords));
+const cats=[...new Map(DATA.features.map(f=>[f.category,f.category_name]))];
+cats.forEach(([id,name])=>$('cat').add(new Option(name,id)));
+function drawFeatures(){
+  const term=$('fq').value.toLowerCase(), cat=$('cat').value, moves=$('movesOnly').checked;
+  const list=DATA.features.filter(f=>(!cat||f.category===cat)&&(!moves||f.movement.needs_antigravity_acceptance)&&(!term||(f.name+' '+f.trigger+' '+f.behaviour).toLowerCase().includes(term)));
+  $('fcount').textContent=list.length+' features';
+  $('fgrid').replaceChildren(...list.map(f=>{
+    const bot=el('div',{className:`bot f-${f.animation.face} h-${f.movement.head} c-${f.movement.chassis}`},
+      el('div',{className:'head'},el('div',{className:'eye'}),el('div',{className:'eye'})),el('div',{className:'base'}));
+    const tags=el('div');
+    tags.append(el('span',{className:'tag',textContent:f.binary.emotion}));
+    if(f.movement.head!=='none')tags.append(el('span',{className:'tag',textContent:'head: '+f.movement.head.replace(/_/g,' ')}));
+    if(f.movement.chassis!=='none')tags.append(el('span',{className:'tag warn',textContent:'wheels: '+f.movement.chassis.replace(/_/g,' ')}));
+    const body=el('div',{},el('h3',{textContent:f.name}),el('p',{textContent:'When: '+f.trigger}),el('p',{textContent:f.behaviour}),tags);
+    if(f.binary.words.length){const b=el('button',{className:'play',type:'button',textContent:'▶ '+f.binary.words.join(' ').replace(/_/g,' ')});b.onclick=()=>play(f.binary.words,f.binary.emotion,1,false);body.append(b);}
+    return el('article',{className:'feat'},bot,body);}));
+}
+['fq','cat','movesOnly'].forEach(id=>$(id).addEventListener('input',drawFeatures));
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  $('words').hidden=b.dataset.tab!=='words'; $('features').hidden=b.dataset.tab!=='features';});
+drawWords(); drawFeatures();
+</script>
+</body>
+</html>

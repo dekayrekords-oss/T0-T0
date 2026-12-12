@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>Toto · Companion dashboard</title><link href="/style.css" rel="stylesheet"/><link href="/companion.css" rel="stylesheet"/><link href="/character.css" rel="stylesheet"/><link href="/toto-3d-command.css" rel="stylesheet"/><script defer="" src="/app.js"></script><script defer="" src="/binary_voice.js"></script><script defer="" src="/companion.js"></script><script defer="" src="/identity-profiles.js"></script><script defer="" src="/toto-3d-command.js"></script><link href="/model-embed.css" rel="stylesheet"/><script defer="" src="/model-embed.js"></script><script defer="" src="/dashboard-shell.js"></script><script defer="" src="/conversation-settings.js"></script><link href="/manual-drive.css" rel="stylesheet"/><script defer="" src="/manual-drive.js"></script><script defer="" src="/mapping.js"></script><script defer="" src="/phone-link.js"></script><script defer="" src="/curiosity.js"></script><link href="/dashboard-shell.css" rel="stylesheet"/><script defer="" src="/meowmba-link.js"></script></head>
+<body class="toto-dashboard"><header class="dash-topbar"><a aria-label="Toto overview" class="brand" href="#overview"><span class="brand-mark">T</span><span>TOTO<small>Companion dashboard</small></span></a><div class="topbar-actions"><span class="connection-state" id="connection" role="status">Connecting…</span><button class="stop-button" id="dashboard-stop" type="button">■ Stop Toto</button></div></header><aside class="dash-sidebar"><p class="nav-label">YOUR DROID</p><nav aria-label="Main navigation"><a data-view-link="overview" href="#overview"><span aria-hidden="true" class="nav-icon">◉</span><span>Overview</span></a><a data-view-link="talk" href="#talk"><span aria-hidden="true" class="nav-icon">◌</span><span>Talk</span></a><a data-view-link="controls" href="#controls"><span aria-hidden="true" class="nav-icon">⌁</span><span>Controls</span></a><a data-view-link="sensors" href="#sensors"><span aria-hidden="true" class="nav-icon">◎</span><span>Sensors</span></a><a data-view-link="settings" href="#settings"><span aria-hidden="true" class="nav-icon">⚙</span><span>Settings</span></a></nav><div class="sidebar-foot"><span class="sidebar-dot"></span>Jetson Orin Nano<small>24 V main battery</small><a href="/self">Body &amp; awareness ↗</a><a href="/model">Open CAD viewer ↗</a></div></aside><main class="dash-main" id="main-content"><section aria-labelledby="heading-overview" class="dash-view" data-view="overview" id="view-overview"><div class="page-heading"><p class="section-kicker">OVERVIEW</p><h1 id="heading-overview">Toto, at a glance.</h1><p>Power, connection and your droid’s latest status.</p></div><div class="metric-grid"><article class="metric-card"><span class="metric-label">MAIN BATTERY</span><div class="metric-value"><span class="cc-pill battery-ok" id="cc-battery-pill">—</span></div><p id="main-battery-note">Voltage is measured at the 24 V pack.</p></article><article class="metric-card"><span class="metric-label">REGULATOR OUTPUT</span><div class="metric-value"><span class="cc-pill" id="cc-regulator-pill">—</span></div><p>A separate supply reading, not remaining charge.</p></article><article class="metric-card"><span class="metric-label">ROOMBA BATTERY</span><div class="metric-value"><span class="cc-pill battery-ok" id="cc-roomba-bat-pill">—</span></div><p>The base battery is separate from the main pack.</p></article></div><div class="overview-grid"><article class="dash-card body-card"><div class="panel-heading"><h2>Body &amp; sensors</h2></div><p class="panel-intro">Interactive schematic · choose a part to inspect it.</p><div class="cc-viewport-wrap">
+<canvas aria-label="Toto body schematic; use the buttons below to inspect a component" height="520" id="toto-3d-canvas" width="760"></canvas>
+<div aria-label="3D Point-Cloud and Frustum Overlays" class="cc-sensor-bar" role="group">
+<button aria-pressed="true" class="cc-sensor-chip active" data-3d-layer="lidar" type="button">Lidar returns: ON</button>
+<button aria-pressed="true" class="cc-sensor-chip active" data-3d-layer="tof" type="button">ToF returns: ON</button>
+<button aria-pressed="false" class="cc-sensor-chip" data-3d-layer="orbit" type="button">Rotate view: OFF</button>
+</div>
+<div aria-label="Inspect 3D sensors" class="cc-sensor-bar" role="group">
+<button class="cc-sensor-chip active" data-sensor-select="kinect_rgbd" type="button">Kinect RGB-D</button>
+<button class="cc-sensor-chip" data-sensor-select="v14_arm" type="button">Phone mount &amp; neck</button>
+<button class="cc-sensor-chip" data-sensor-select="kinect_motor" type="button">Neck Tilt Motor</button>
+<button class="cc-sensor-chip" data-sensor-select="lidar_ld19" type="button">360° LD19 LiDAR</button>
+<button class="cc-sensor-chip" data-sensor-select="tof_sensors" type="button">Triple 8×8 ToF (F+R)</button>
+<button class="cc-sensor-chip" data-sensor-select="f3_imu" type="button">SPRacing F3 IMU</button>
+<button class="cc-sensor-chip" data-sensor-select="body_eye" type="button">Body-Eye LCD &amp; M1A</button>
+<button class="cc-sensor-chip" data-sensor-select="power_m18" type="button">24 V Battery</button>
+<button class="cc-sensor-chip" data-sensor-select="roomba_base" type="button">Roomba 531 Base</button>
+</div>
+<div class="cc-inspector">
+<span id="cc-sensor-inspector-text">Select a component to inspect reported status. The drawing is a schematic, not a measured pose.</span>
+</div>
+</div></article><div class="overview-aside"><article class="dash-card"><div class="panel-heading"><h2>Conversation</h2></div><p class="large-note">Say <strong>“Toto”</strong> before each new question.</p><p class="muted">You can say his name first, pause, then ask one question. Camera sightings do not start a spoken reply.</p><div class="provider-readout" id="dashboard-chat-provider" role="status">Checking conversation provider…</div><p class="muted">Selected provider for spoken replies. Toto can fall back to local chat if a hosted service is unavailable.</p><button class="primary-button" data-open-view="talk" type="button">Talk &amp; voice</button><button class="text-button" id="conversation-settings-link" type="button">Chat &amp; API settings →</button></article><article class="dash-card"><div class="panel-heading"><h2>Robot mode</h2></div><span class="cc-pill tethered" id="cc-tether-pill">Tether mode: checking…</span><p class="muted">Tether mode is a controller setting, not proof that the wheels are physically stopped.</p><button class="text-button" data-open-view="controls" type="button">Open controls →</button></article></div></div><article class="dash-card"><div class="panel-heading"><h2>Hardware check</h2></div><p class="muted" id="dashboard-check-age">Waiting for a hardware report…</p><div aria-label="8-Subsystem Hardware Health" class="cc-subsystems">
+<div class="cc-sub" id="sub-lidar"><span class="cc-dot warn"></span><span>360° LiDAR</span></div>
+<div class="cc-sub" id="sub-imu"><span class="cc-dot warn"></span><span>F3 IMU</span></div>
+<div class="cc-sub" id="sub-rgb"><span class="cc-dot warn"></span><span>Kinect RGB-D</span></div>
+<div class="cc-sub" id="sub-motor"><span class="cc-dot warn"></span><span>Neck Motor</span></div>
+<div class="cc-sub" id="sub-tof"><span class="cc-dot warn"></span><span>8×8 ToF ×3</span></div>
+<div class="cc-sub" id="sub-roomba"><span class="cc-dot warn"></span><span>Roomba UART</span></div>
+<div class="cc-sub" id="sub-audio"><span class="cc-dot warn"></span><span>Audio Array</span></div>
+<div class="cc-sub" id="sub-power"><span class="cc-dot warn"></span><span>24 V Battery</span></div>
+</div></article><details class="dash-details"><summary>Recent reported activity</summary><div aria-live="polite" class="cc-thought-box" id="brain-thought-stream" role="log"><p>Waiting for a recent report…</p></div></details></section><section aria-labelledby="heading-talk" class="dash-view" data-view="talk" hidden="" id="view-talk"><div class="page-heading"><p class="section-kicker">TALK</p><h1 id="heading-talk">Talk with Toto.</h1><p>Speak to your droid, or start a text conversation here.</p></div><article class="dash-card"><div class="panel-heading"><h2>Speaking to the robot</h2></div><p class="large-note">“Toto, what sensors do you have?”</p><p>Your custom voice stays the same when you change the conversation provider.</p><span class="cc-pill" id="cc-mic-pill">Voice rule: say “Toto”</span><p class="muted" id="cc-last-heard">Camera presence does not open a spoken conversation.</p><button class="text-button" data-open-settings="" type="button">Choose conversation provider →</button></article><section aria-label="Toto companion" class="companion-card dash-card"><p class="context-note">Browser chat uses the existing local companion service. OpenRouter / OpenAI settings control spoken replies on the robot. Voice controls below play audio in this browser.</p>
+<div class="presence"><div aria-label="Toto expression preview" class="face" id="lumen-face" role="img"></div><h2>Toto</h2><p id="lumen-state" role="status">Browser companion</p><p class="muted" id="lumen-reason"></p><p class="muted" id="lumen-body"></p><button aria-pressed="false" hidden="" id="face-mode">Animation mode</button><a href="/living-face" id="living-face-link">Living face</a><p class="muted">Expression preview · animated artwork</p></div>
+<div class="conversation"><div aria-live="polite" id="chat-log" role="log"><p class="lumen-line">Hi. I'm ready to chat. Use “Ask about a snapshot” when you want me to see a fresh Kinect snapshot.</p></div>
+<form id="chat-form"><label for="chat-text">Message Toto</label><div class="input-row"><input autocomplete="off" id="chat-text" maxlength="1500" placeholder="Hey Toto, let's hang out."/><button id="chat-send" type="submit">Send</button></div></form>
+<div class="companion-actions"><button id="look">Ask about a snapshot</button><button id="hangout">Watch together · 10 min</button><button aria-pressed="true" id="quiet">Quiet · On</button><button id="stop-speech">Stop browser audio</button><button id="clear-chat">Clear chat</button></div>
+<div aria-label="Character reactions" class="companion-actions"><button id="greet">Say hello</button><button id="appreciate">Good droid</button><button id="settle">Quiet company</button></div>
+<p class="muted" id="privacy-note">No microphone access. Chat text stays in this tab except during local Meow processing. Mood and the type/time of the last interaction persist on the Jetson, not the transcript or images. Memories are saved only when you approve them below. Hang out sends one local Kinect snapshot per minute for up to 10 minutes while visible.</p>
+<label for="voice-mode">Browser voice mode</label><select id="voice-mode"><option selected="" value="binary">Binary droid beeps</option><option disabled="" id="english-voice" value="english">English · Toto British voice</option></select>
+<p class="muted" id="voice-note">Quiet is on. Binary droid beeps are synthesized locally; no speech or cloud voice.</p>
+<p class="muted" id="reply-metadata"></p>
+<p class="muted" id="memory-context-note"></p><button disabled="" id="memory-review" type="button">Review memory draft</button>
+</div></section></section><section aria-labelledby="heading-controls" class="dash-view" data-view="controls" hidden="" id="view-controls"><div class="page-heading"><p class="section-kicker">CONTROLS</p><h1 id="heading-controls">You’re in control.</h1><p>Deliberate controls for the physical robot. Stop is always within reach.</p></div><div class="dash-card physical-controls">
+<p class="context-note">These buttons send requests to Toto’s hardware. A sent request is not confirmation that motion completed.</p><h3>Head, posture &amp; sounds</h3>
+<div class="cc-slider-row">
+<label for="cmd-neck-slider">Neck Pitch:</label>
+<input id="cmd-neck-slider" max="30" min="-27" step="0.5" type="range" value="-5"/>
+<strong id="cmd-neck-val">-5.0°</strong>
+</div>
+<h4 class="control-label">Tilt presets</h4><div class="cc-btn-row">
+<button class="cc-btn" data-neck-preset="-25" type="button">Floor (-25°)</button>
+<button class="cc-btn" data-neck-preset="-12" type="button">Cat Scan (-12°)</button>
+<button class="cc-btn" data-neck-preset="-5" type="button">Cruise (-5°)</button>
+<button class="cc-btn" data-neck-preset="0" type="button">Level (0°)</button>
+<button class="cc-btn" data-neck-preset="18" type="button">Look Up (+18°)</button>
+<button class="cc-btn" data-neck-preset="30" type="button">Face (+30°)</button>
+</div>
+<h4 class="control-label">Gestures</h4><div class="cc-btn-row">
+<button class="cc-btn" data-brain-gesture="nod_yes" type="button">Nod Yes</button>
+<button class="cc-btn" data-brain-gesture="shake_no" type="button">Shake No</button>
+<button class="cc-btn" data-brain-gesture="curious_scan" type="button">Curious Scan</button>
+<button class="cc-btn" data-brain-gesture="cat_peekaboo" type="button">Cat Peek-a-Boo</button>
+</div>
+<h4 class="control-label">Droid sounds</h4><div aria-label="Droid Binary Soundboard" class="cc-btn-row" role="group">
+<button class="cc-btn" data-play-motif="happy" type="button">Happy Chirp</button>
+<button class="cc-btn" data-play-motif="cat_chirp" type="button">Cat Call</button>
+<button class="cc-btn" data-play-motif="curious" type="button">Curious Beep</button>
+<button class="cc-btn" data-play-motif="yes" type="button">Yes chime</button>
+<button class="cc-btn" data-play-motif="no" type="button">No Buzz</button>
+</div>
+<h4 class="control-label">Phone mount &amp; neck</h4><div aria-label="V14 6-Axis Imperial Arm &amp; K-2SO Poses" class="cc-btn-row" role="group">
+<button class="cc-btn" data-v14-action="neck_park" type="button">Park neck</button>
+<button class="cc-btn" data-v14-action="neck_landscape" type="button">Landscape pose</button>
+<button class="cc-btn" data-v14-action="neck_high" type="button">High reach</button>
+<button class="cc-btn" data-v14-action="neck_k2so_tilt" type="button">Curious tilt</button>
+<button class="cc-btn" data-v14-action="desk_assistant" type="button">Desk Stand</button>
+<button class="cc-btn" data-v14-action="sound_direction" type="button">Turn toward sound</button>
+</div>
+<h4 class="control-label">Look &amp; check</h4><div class="cc-btn-row">
+<button class="cc-btn" id="cmd-scan-now" type="button">Request room scan</button>
+<button class="cc-btn" id="cmd-sentry-watch" type="button">Watch from dock</button>
+<button class="cc-btn" id="cmd-find-cats" type="button">Look for pets</button>
+<button class="cc-btn" id="cmd-find-face" type="button">Find My Face</button>
+<button class="cc-btn" id="cmd-describe-scene" type="button">Describe Scene</button>
+<button class="cc-btn" id="cmd-self-check" type="button">Run hardware check</button>
+</div>
+<div aria-live="polite" class="cc-status-toast" id="cc-toast" role="status">Choose a control to send a request.</div>
+</div><article class="dash-card"><div class="panel-heading"><h2>Tether mode</h2></div><p>Keep this on while connected to a cable or dock. The controller still permits some limited dock movements.</p><button class="cc-btn warn" disabled="" id="cmd-tether-toggle" type="button">Checking tether mode…</button></article><section aria-labelledby="manual-heading" class="card manual-drive" id="manual-drive">
+<div class="title"><h2 id="manual-heading">Manual movement</h2><span id="manual-badge">LOCKED</span></div>
+<p id="manual-status" role="status">Physical driving is locked. This pad cannot move Toto yet.</p>
+<div aria-label="Physical drive controls, currently unavailable" class="manual-pad" role="group">
+<button aria-label="Forward" class="manual-forward" data-manual-direction="forward" disabled="">▲<span>Forward</span></button>
+<button aria-label="Turn left" class="manual-left" data-manual-direction="left" disabled="">◀<span>Left</span></button>
+<button class="manual-stop" disabled="" id="manual-stop">STOP<span>Cancel test</span></button>
+<button aria-label="Turn right" class="manual-right" data-manual-direction="right" disabled="">▶<span>Right</span></button>
+<button aria-label="Reverse" class="manual-reverse" data-manual-direction="reverse" disabled="">▼<span>Reverse</span></button>
+</div>
+<ul id="manual-blockers"><li>Motor backend and independent stop watchdog need commissioning.</li><li>Live Roomba safety and battery-voltage checks are required.</li></ul>
+<p class="muted">Driving buttons remain locked. STOP cancels an active supervised test; acknowledgement is not proof of a physical stop. This depends on the Jetson and network and is not an independent emergency stop. Use a physical motor cutoff for an emergency.</p>
+</section><details class="dash-details"><summary>Routes &amp; places</summary><div class="dash-card">
+<p class="context-note">Preview a route without driving. The map may contain older observations; it is not proof that a route is clear.</p><h3>Route previews &amp; saved places</h3>
+<canvas aria-label="Persistent house map with A* goal planner" height="330" id="brain-map-canvas" width="600"></canvas>
+<div class="cc-btn-row">
+<button class="cc-btn primary" data-plan-goal="dock" type="button">Preview: Dock</button>
+<button class="cc-btn primary" data-plan-goal="frontier" type="button">Preview: Next frontier</button>
+<button class="cc-btn" data-plan-goal="living room" type="button">Preview: Living Room</button>
+<button class="cc-btn" data-plan-goal="hallway" type="button">Preview: Hallway</button>
+<button class="cc-btn" data-plan-goal="kitchen" type="button">Preview: Kitchen</button>
+</div>
+<div class="cc-quick-chat-bar">
+<input id="cmd-pin-room-name" maxlength="32" placeholder="Click map to pick (x,y) or type landmark name (e.g. cat tree)…" type="text"/>
+<button class="cc-btn" id="cmd-pin-room-btn" type="button">Pin Goal</button>
+</div>
+</div></details><details class="dash-details"><summary>Practice controls · simulation only</summary><details class="card status" id="drive-simulator"><summary>Phone driving practice · SIMULATION ONLY</summary>
+<p>These controls move only the drawing below, never the real robot. Each tab has its own simulation. No connection to motors, live odometry or SLAM.</p>
+<p id="sim-status" role="status">Loading simulator · Physical output: DISABLED</p>
+<p><button data-sim-drive="forward">Hold: forward</button> <button data-sim-drive="back">Hold: reverse</button> <button data-sim-drive="left">Hold: left</button> <button data-sim-drive="right">Hold: right</button></p>
+<p><button id="sim-stop">SIMULATED emergency stop</button> <button id="sim-clear">Clear simulated stop / fault</button></p>
+<p><button id="sim-fault">Inject simulated sensor fault</button> <button id="sim-reset">Reset virtual position</button></p>
+<p id="sim-pose"></p><canvas aria-label="Virtual robot practice area, not the live house map" height="240" id="sim-map" width="600"></canvas>
+<p class="muted">Hold with touch, mouse, Space or Enter. Release stops immediately. Lost focus, hidden tabs, a 250 ms heartbeat timeout or the five-second hold limit stop the simulation. Clear faults explicitly, then press again. This simulated stop is NOT a physical emergency stop; it does not control hardware.</p>
+</details></details></section><section aria-labelledby="heading-sensors" class="dash-view" data-view="sensors" hidden="" id="view-sensors"><div class="page-heading"><p class="section-kicker">SENSORS</p><h1 id="heading-sensors">See what Toto senses.</h1><p>Fresh camera, distance and motion readings. Unknown stays unknown.</p></div><section class="grid"><article class="card kinect-angle"><div class="title"><h2>Kinect native angle</h2><span id="kinect-tilt-status">Waiting</span></div><p id="kinect-tilt-readings" role="status">Unknown</p><details><summary>About this reading</summary><p class="muted">Native Kinect angle · reference unqualified · not robot-relative pitch · not used for navigation</p></details></article><article class="card"><div class="title"><h2>Kinect camera</h2><span id="rgb-status">Waiting</span></div><div class="image-box"><img alt="Live Kinect RGB camera" id="rgb"/><p id="rgb-empty">Waiting for camera frames</p></div><footer>640 × 480 · Preview up to 5 FPS · Not recorded</footer></article>
+<article class="card"><div class="title"><h2>Depth view</h2><span id="depth-status">Waiting</span></div><div class="image-box"><img alt="Live Kinect depth visualization" id="depth"/><p id="depth-empty">Waiting for depth frames</p></div><footer>Colorized 0–5 m · Black = invalid or beyond display range</footer></article>
+<article class="card"><div class="title"><h2>LD19 scan</h2><span id="scan-status">Waiting</span></div><canvas aria-label="Live lidar scan plot" height="480" id="scan" width="600"></canvas><footer><label>View radius <select id="radius"><option value="2">2 m</option><option selected="" value="5">5 m</option><option value="10">10 m</option></select></label><span>Sensor frame · Mounting uncalibrated</span></footer></article>
+<article class="card"><div class="title"><h2>F3 motion, compass &amp; barometer</h2><span id="imu-status">Waiting</span></div><p id="imu-readings" role="status">Waiting for telemetry</p><details><summary>About this reading</summary><p class="muted">Flight-controller axes and attitude · Robot alignment and calibration unverified. Raw sensor values are not SI units. Compass requires calibration and magnetic-interference checks. Altitude is the controller’s estimate, not height above the floor. Not used for navigation. Temperature and battery sensing are not implemented in this reader.</p></details></article>
+<article class="card"><div class="title"><h2>ToF board 1 · 8×8</h2><span id="tof1-status">Waiting</span></div><canvas aria-label="ToF board 1 raw grid, millimeters; question marks mean unknown" height="480" id="tof1" width="480"></canvas><p id="tof1-readings" role="status">Waiting for telemetry</p><details><summary>About this reading</summary><p class="muted">Sensor-native row/column order; physical position and orientation unverified. Millimeters; ? means unknown, NOT clear space. Read-only, not used for driving.</p></details></article>
+<article class="card"><div class="title"><h2>ToF board 2 · 8×8</h2><span id="tof2-status">Waiting</span></div><canvas aria-label="ToF board 2 raw grid, millimeters; question marks mean unknown" height="480" id="tof2" width="480"></canvas><p id="tof2-readings" role="status">Waiting for telemetry</p><details><summary>About this reading</summary><p class="muted">Sensor-native row/column order; physical position and orientation unverified. Millimeters; ? means unknown, NOT clear space. Read-only, not used for driving.</p></details></article>
+<article class="card"><div class="title"><h2>ToF board 3 (Rear) · 8×8</h2><span id="tof3-status">Waiting</span></div><canvas aria-label="ToF board 3 rear raw grid, millimeters; question marks mean unknown" height="480" id="tof3" width="480"></canvas><p id="tof3-readings" role="status">Waiting for telemetry</p><details><summary>About this reading</summary><p class="muted">Rear-mounted VL53L5CX 8×8 sensor (E66554A14B7D2323). Millimeters; ? means unknown, NOT clear space. Read-only, not used for driving.</p></details></article>
+</section><details class="dash-details"><summary>Experimental SLAM map · diagnostics</summary><section class="card"><h2>Experimental SLAM map</h2><p id="mapping-status" role="status">Waiting for mapping session.</p><canvas aria-label="Experimental occupancy map" height="480" id="map" width="600"></canvas><p class="muted">White: observed free space at lidar height. Dark: returns. Gray: unknown. The high-mounted lidar misses low obstacles. Mapping stops on odometry faults; no autonomous driving. Map is temporary and not a saved navigation map.</p></section></details><details class="dash-details"><summary>Odometry test preview · diagnostics</summary><section class="card"><h2>Odometry test preview</h2><p id="odom-preview" role="status">Waiting for test telemetry.</p><p id="odom-continuous" role="status">Continuous pose: waiting for stationary encoder checks.</p><p class="muted">Per-test pose resets each run. Continuous pose bridges only verified idle intervals; faults invalidate it. Direction is inferred and geometry provisional. Not connected to navigation.</p></section></details><details class="dash-details"><summary>Connection &amp; stationary diagnostics</summary><p class="muted" id="connection-events" role="status"></p><p class="muted" id="serial-health" role="status"></p><p class="muted" id="stationary-session" role="status"></p></details></section><section aria-labelledby="heading-settings" class="dash-view" data-view="settings" hidden="" id="view-settings"><div class="page-heading"><p class="section-kicker">SETTINGS</p><h1 id="heading-settings">Make Toto yours.</h1><p>Conversation providers, memory, personality and connected devices.</p></div><details class="dash-card conversation-settings" id="conversation-api-settings" open="">
+<summary>Conversation providers</summary>
+<p>Choose the brain for Toto’s spoken replies. His custom voice stays the same. Each provider keeps its own saved key.</p>
+<p aria-live="polite" id="conversation-api-status" role="status">Loading conversation settings…</p>
+<form autocomplete="off" class="conversation-api-form" id="conversation-openai-form">
+<span class="provider-badge" id="provider-badge-openai">Checking saved key…</span><fieldset style="border:1px solid #38545c;border-radius:12px;padding:16px;margin:16px 0"><legend>OpenAI · ChatGPT models</legend>
+<label for="conversation-openai-api-key">OpenAI API key</label>
+<input autocomplete="new-password" id="conversation-openai-api-key" maxlength="512" placeholder="Paste your OpenAI API key" spellcheck="false" style="width:100%;box-sizing:border-box" type="password"/>
+<p class="muted" id="conversation-openai-key-note">Checking saved OpenAI key…</p>
+<label for="conversation-openai-model">OpenAI model ID</label>
+<input autocomplete="off" id="conversation-openai-model" maxlength="160" spellcheck="false" style="width:100%;box-sizing:border-box" value="gpt-5.4-mini"/>
+<p class="muted">GPT-5.4 mini starts with reasoning off for quick spoken replies. Uses your OpenAI API billing.</p>
+<label><input id="conversation-openai-allow-paid" type="checkbox"/> Allow Toto to use my OpenAI API credits</label>
+<div class="companion-actions"><button disabled="" id="conversation-openai-store" type="button">Save OpenAI key</button><button disabled="" id="conversation-openai-save" type="submit">Save, test &amp; use OpenAI</button><button disabled="" id="conversation-openai-remove" type="button">Remove OpenAI key</button></div>
+<a href="https://platform.openai.com/api-keys" rel="noopener noreferrer" target="_blank">Get an OpenAI API key</a>
+</fieldset></form>
+<form autocomplete="off" class="conversation-api-form" id="conversation-api-form">
+<span class="provider-badge" id="provider-badge-openrouter">Checking saved key…</span><fieldset style="border:1px solid #38545c;border-radius:12px;padding:16px;margin:16px 0"><legend>OpenRouter</legend>
+<label for="conversation-api-key">OpenRouter API key</label>
+<input autocomplete="new-password" id="conversation-api-key" maxlength="512" placeholder="Paste your OpenRouter API key" spellcheck="false" style="width:100%;box-sizing:border-box" type="password"/>
+<p class="muted" id="conversation-key-note">Checking saved OpenRouter key…</p>
+<label for="conversation-model">OpenRouter model ID</label>
+<input autocomplete="off" id="conversation-model" maxlength="160" spellcheck="false" style="width:100%;box-sizing:border-box" value="openrouter/free"/>
+<p class="muted">Use openrouter/free or a model ending in :free for free requests. Availability and speed vary.</p>
+<label><input id="conversation-allow-paid" type="checkbox"/> Allow models that charge my OpenRouter API credits</label>
+<div class="companion-actions"><button disabled="" id="conversation-store" type="button">Save OpenRouter key</button><button disabled="" id="conversation-save" type="submit">Save, test &amp; use OpenRouter</button><button disabled="" id="conversation-remove" type="button">Remove OpenRouter key</button></div>
+<a href="https://openrouter.ai/settings/keys" rel="noopener noreferrer" target="_blank">Get an OpenRouter key</a>
+</fieldset></form>
+<button disabled="" id="conversation-local" type="button">Use local Jetson chat</button>
+<p class="muted">Hosted chat sends conversation text, recent dialogue, relevant saved memories and body status to your selected provider (and the selected model provider for OpenRouter). The test sends only “Reply with READY.”</p>
+<p class="muted">Save key stores your key privately on Toto without contacting the provider. Save, test &amp; use activates it only after a successful test. A failed test keeps the key saved. Keys are never read back to the dashboard. Leave a field blank to keep that provider’s saved key. Changes apply to the next spoken turn. Local chat takes over if the selected service fails.</p>
+</details><details class="dash-details companion-settings" id="character-details"><summary>Character continuity &amp; approved memories</summary>
+<p id="character-continuity" role="status">Loading character state…</p>
+<p class="muted">These are designed character moods, not proof of consciousness. Reactions carry between conversations and settle gradually. Body safety does not depend on the face or language model.</p>
+<button id="reset-mood">Reset mood and recent-interaction metadata</button>
+<p class="muted">Reset leaves approved memories and saved notes intact.</p>
+<form id="memory-form"><label for="memory-draft">A fact or shared experience you approve Toto remembering</label><textarea id="memory-draft" maxlength="300" placeholder="For example: I like quiet company while I work." rows="3"></textarea><button disabled="" id="memory-save" type="submit">Save approved memory</button> <button id="memory-cancel" type="button">Cancel edit</button> <button id="memory-use-last" type="button">Draft from my last message</button></form>
+<p id="memory-result" role="status">Loading memories…</p><button id="memory-reload">Reload saved memories</button><div id="memory-list"></div>
+<details class="companion-settings"><summary>Approved people &amp; pets</summary>
+<p>Save names, descriptions and interaction preferences with permission. A profile is not camera or voice recognition, proof of who is present, or permission to approach anyone. Chat cannot edit these records.</p>
+<form id="profile-form"><label for="profile-name">Name</label><input autocomplete="off" id="profile-name" maxlength="60" required=""/>
+<label for="profile-kind">Person or animal</label><select id="profile-kind"><option value="person">Person</option><option value="cat">Cat</option><option value="dog">Dog</option><option value="animal">Other animal</option></select>
+<label for="profile-role">Relationship</label><select id="profile-role"><option value="visitor">Visitor</option><option value="household_pet">Household pet</option><option value="visiting_pet">Visiting pet</option><option disabled="" value="owner">Owner (administrative enrollment only)</option></select>
+<label for="profile-description">Description and preferences</label><textarea id="profile-description" maxlength="240" placeholder="Approved details only; avoid private or sensitive information." rows="3"></textarea>
+<label><input id="profile-permission" type="checkbox"/> I have permission to save, change or forget these details.</label>
+<button id="profile-save" type="submit">Save approved profile</button><button id="profile-cancel" type="button">Cancel draft</button></form>
+<p id="profile-result" role="status">Loading approved profiles…</p><button id="profile-reload" type="button">Reload saved profiles (keep draft)</button><div id="profile-list"></div></details>
+</details><details class="dash-details companion-settings"><summary>Personality, saved notes &amp; room-call setup</summary><form id="settings-form"><label for="personality">Personality</label><textarea id="personality" maxlength="600" rows="3"></textarea><label for="memory">Notes to remember (explicitly saved on the Jetson)</label><textarea id="memory" maxlength="1500" placeholder="Your name, preferences, quiet-time wishes…" rows="3"></textarea><label for="rooms">Room names, one per line (not mapped navigation destinations yet)</label><textarea id="rooms" placeholder="Kitchen
+Living room" rows="3"></textarea><button type="submit">Save preferences</button><button id="forget" type="button">Delete saved notes</button><p id="settings-result" role="status"></p></form><div class="input-row"><select aria-label="Room to call robot to" id="call-room"></select><button id="call">Test room call</button></div><p id="call-result">Alexa not linked. Calls are blocked and never queued until safe navigation exists.</p></details><details aria-labelledby="phone-link-heading" class="phone-link dash-details card" id="phone-link">
+<summary id="phone-link-heading">Phone expressions &amp; pairing</summary>
+<p class="muted">Create a short-lived invitation, then separately approve expression artwork. No movement or sound. Optional sensor approvals apply only to the invited phone and still require its local opt-ins; this panel captures nothing.</p>
+<div class="phone-link-checks"><label><input id="phone-camera" type="checkbox"/> Approve phone camera sharing</label><label><input id="phone-imu" type="checkbox"/> Approve phone IMU sharing</label></div>
+<div class="companion-actions"><button id="phone-invite" type="button">Invite phone</button><button disabled="" id="phone-approve" type="button">Approve expressions</button><button disabled="" id="phone-stop" type="button">Stop expressions only</button><button id="phone-revoke" type="button">Revoke phone pairing</button></div>
+<p id="phone-status" role="status">Phone expressions are off.</p><p aria-live="polite" class="phone-challenge" id="phone-challenge"></p>
+<button id="phone-refresh" type="button">Refresh phone status</button>
+<p class="muted">The native app must independently verify its TLS leaf pin and obtain its own local camera/IMU opt-ins. Challenge text expires quickly and is never saved.</p>
+</details><details class="dash-details" id="curiosity-panel"><summary>Occasional curiosity questions · opt-in</summary>
+<p class="muted">Text-only questions, at most one every 30 minutes. Start confirms you are here for 60 seconds; “I’m here” or sending a message renews this. Polling never does. Consent expires after two hours; RAM topics clear on the next server request, explicit revocation or server exit, not by a timed deletion job. No microphone, camera, identity recognition, durable topic storage, movement or automatic audio.</p>
+<label for="curiosity-topics">Topics I approve for this session (optional, one per line)</label><textarea autocomplete="off" id="curiosity-topics" maxlength="1296" rows="2"></textarea>
+<label><input id="curiosity-sleeping" type="checkbox"/> Sleeping / do not disturb</label>
+<div class="companion-actions"><button id="curiosity-start" type="button">Start questions · I’m here</button><button id="curiosity-here" type="button">I’m here</button><button id="curiosity-revoke" type="button">Stop all curiosity</button></div>
+<p id="curiosity-status" role="status">Off. Requires the optional server feature and explicit consent. Quiet starts on.</p>
+<p aria-live="polite" id="curiosity-question"></p><button disabled="" id="curiosity-accept" type="button">Let’s talk</button><button disabled="" id="curiosity-dismiss" type="button">Not now · snooze 2 hours</button>
+</details><article class="dash-card"><div class="panel-heading"><h2>Hardware &amp; software notes</h2></div><article class="card status"><div class="title"><h2>Robot status</h2></div><dl><div><dt>Compute</dt><dd>Jetson Orin Nano · ROS 2 Humble</dd></div><div><dt>Roomba 531</dt><dd>Manual drive availability is shown in Controls.</dd></div><div><dt>IMU</dt><dd>SPRacing F3 · Live readings above · Damaged HFI-A9 excluded</dd></div><div><dt>GPS</dt><dd>Not configured / not verified</dd></div><div><dt>Arm &amp; neck</dt><dd>See the configured controls and live hardware report.</dd></div></dl><p class="muted">Sensor badges reflect recent data. Other entries are setup notes, not live telemetry.</p><button id="pause">Pause sensor previews</button><p class="muted">Pausing stops these sensor previews. It does not stop Toto or his sensors.</p></article></article><section class="model-embed-card" data-model-embed="">
+<div class="model-embed-heading"><div><h2>Interactive 3D model</h2><p>V14 Imperial • rotate, zoom and preview poses. Browser preview only.</p></div><a href="/model" rel="noopener" target="_blank">Open full view ↗</a></div>
+<details><summary>Preview model</summary><div class="model-embed-frame"><iframe data-model-src="/model" height="680" title="Interactive Toto V14 model"></iframe></div></details>
+</section><div class="dash-card resources"><h2>Apps &amp; connections</h2><a download="" href="/toto-3d-command-center.apk">Download Android app</a><a href="/test-camera">Share a phone camera</a><a href="https://100.77.165.160:8443/">Open through NetBird VPN</a><p class="muted">VPN access requires a device on your NetBird network. The Android download may have its own older interface.</p></div><details class="card phone-link" id="meowmba-link">
+<summary>Connect Meowmba · Phone sensors and processing</summary>
+<p class="muted">Approve a foreground phone session for up to 15 minutes. Creating an invitation replaces any previous Meowmba session. The phone must separately choose what to share.</p>
+<div class="phone-link-checks"><label><input id="meowmba-camera" type="checkbox"/> Camera images</label><label><input id="meowmba-imu" type="checkbox"/> Acceleration and gyroscope</label><label><input id="meowmba-vision" type="checkbox"/> On-phone face detection</label></div>
+<div class="companion-actions"><button id="meowmba-invite" type="button">Create Meowmba code</button><button id="meowmba-revoke" type="button">Disconnect Meowmba</button></div>
+<p id="meowmba-status" role="status">No phone sharing requested.</p><p aria-live="polite" class="phone-challenge" id="meowmba-code"></p>
+<p class="muted">Open Meowmba Settings → Connect to Toto. Enter this dashboard's HTTPS address, the trusted certificate fingerprint from your Toto setup, and the one-use code. Face detection can share boxes without uploading images. No microphone or motor control. Phone motion includes neck motion; it is not base odometry.</p>
+</details></section><p aria-live="polite" class="global-action-status" id="dashboard-action-status" role="status"></p><footer class="dash-footer">Toto companion · Local dashboard <span>Hardware controls require your action.</span></footer></main></body></html>
+

@@ -1,0 +1,12 @@
+part,quantity,purpose,notes
+M3x45 socket or button-head screw,4,Motor front cradle to rear retainer,Four axial tie bolts; use M3 nuts; no motor threaded holes used
+M3 nut,4,Motor tie bolts,Accessible at rear retainer
+M2x12 button-head screw,3,Floating nut cage capture and antirotation,Head diameter <=3.8mm; do not tighten directly against POM flange
+M2 nut 1.6mm thick,3,Nut cage rear recess,Use driver to hold during tightening
+M3 through bolt length to suit actual top plate,4,Motor mount to plate,Plate thickness not assumed
+M3 nut,4,Motor mount to plate,Add washers above plate
+M3 washer,4,Motor mount above plate,Length selection includes washer and nut
+Retained M2 barrel carriage cross-bolt and nut,1 set,Probe coupling,Tool-operated service release; reuse V14 sizing
+M2x25 socket-head screws,3,Revised D5/D6,Recessed front heads and accessible rear nuts; three revised locations
+M2 nuts and washers,3 sets,Revised D5/D6,At rear of clamp; no front nuts against shell
+Remaining V14 door guide limit switch and socket hardware,1 set,Unchanged interfaces,See V14 BOM; no belt or pulley hardware needed
